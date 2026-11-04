@@ -81,13 +81,18 @@
         <i class="fas fa-shopping-cart"></i>
         <span class="cart-badge" id="cartBadge">0</span>
     </button>
-    <div class="cart-modal" id="cartModal">
-        <div class="cart-modal-content">
-            <div class="cart-modal-header">
-                <h3><i class="fas fa-tag"></i> Promo Products</h3>
-                <button class="cart-modal-close" id="cartModalClose">&times;</button>
+    <div class="cart-modal" id="cartModal" aria-hidden="true">
+        <div class="cart-modal-content cart-window" id="cartWindow" role="dialog" aria-modal="true" aria-labelledby="cartWindowTitle" tabindex="-1">
+            <div class="cart-modal-header cart-window-titlebar" id="cartWindowTitlebar">
+                <h3 id="cartWindowTitle"><i class="fas fa-tag" aria-hidden="true"></i> Promo Products</h3>
+                <div class="cart-window-controls" aria-label="Promo Products window controls">
+                    <button class="cart-window-control cart-window-minimize" id="cartWindowMinimize" type="button" aria-label="Minimize promo products" title="Minimize"><i class="fas fa-minus" aria-hidden="true"></i></button>
+                    <button class="cart-window-control cart-window-maximize" id="cartWindowMaximize" type="button" aria-label="Maximize promo products" title="Maximize"><i class="fas fa-expand" aria-hidden="true"></i></button>
+                    <button class="cart-window-control cart-modal-close" id="cartModalClose" type="button" aria-label="Close promo products" title="Close"><i class="fas fa-times" aria-hidden="true"></i></button>
+                </div>
             </div>
-            <div class="cart-modal-body" id="cartModalBody"></div>
+            <div class="cart-modal-body cart-window-body" id="cartModalBody"></div>
+            <div class="cart-window-resize-handle" id="cartWindowResize" aria-hidden="true"></div>
         </div>
     </div>
 

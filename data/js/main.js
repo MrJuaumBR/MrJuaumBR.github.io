@@ -286,6 +286,11 @@ const cartModal = document.getElementById('cartModal');
 const cartModalClose = document.getElementById('cartModalClose');
 const cartModalBody = document.getElementById('cartModalBody');
 const seeOffersBtn = document.getElementById('seeOffersBtn');
+const cartWindow = document.getElementById('cartWindow');
+const cartWindowTitlebar = document.getElementById('cartWindowTitlebar');
+const cartWindowMinimize = document.getElementById('cartWindowMinimize');
+const cartWindowMaximize = document.getElementById('cartWindowMaximize');
+const cartWindowResize = document.getElementById('cartWindowResize');
 
 let allProducts = [];
 function loadProductsFromPromos() {
@@ -350,16 +355,146 @@ function renderCartModal(page = 1) {
   });
 }
 
+let cartWindowGeometry = null;
+let cartWindowDrag = null;
+let cartWindowResizeState = null;
+
+function setCartWindowFixedGeometry(rect) {
+  if (!cartWindow) return;
+  cartWindow.style.position = 'fixed';
+  cartWindow.style.left = `${Math.round(rect.left)}px`;
+  cartWindow.style.top = `${Math.round(rect.top)}px`;
+  cartWindow.style.width = `${Math.round(rect.width)}px`;
+  cartWindow.style.height = `${Math.round(rect.height)}px`;
+  cartWindow.style.transform = 'none';
+}
+
+function keepCartWindowInViewport() {
+  if (!cartWindow || cartWindow.classList.contains('is-maximized')) return;
+  const rect = cartWindow.getBoundingClientRect();
+  const margin = 8;
+  const width = Math.min(rect.width, Math.max(320, window.innerWidth - margin * 2));
+  const height = Math.min(rect.height, Math.max(260, window.innerHeight - margin * 2));
+  const left = Math.min(Math.max(rect.left, margin), window.innerWidth - width - margin);
+  const top = Math.min(Math.max(rect.top, margin), window.innerHeight - height - margin);
+  setCartWindowFixedGeometry({ left, top, width, height });
+}
+
+function beginCartWindowDrag(event) {
+  if (!cartWindow || cartWindow.classList.contains('is-maximized') || event.target.closest('button')) return;
+  const rect = cartWindow.getBoundingClientRect();
+  setCartWindowFixedGeometry(rect);
+  cartWindowDrag = { pointerId: event.pointerId, offsetX: event.clientX - rect.left, offsetY: event.clientY - rect.top };
+  cartWindowTitlebar?.setPointerCapture(event.pointerId);
+  event.preventDefault();
+}
+
+function moveCartWindow(event) {
+  if (!cartWindowDrag || cartWindowDrag.pointerId !== event.pointerId || !cartWindow) return;
+  const rect = cartWindow.getBoundingClientRect();
+  const margin = 8;
+  const left = Math.min(Math.max(event.clientX - cartWindowDrag.offsetX, margin), window.innerWidth - rect.width - margin);
+  const top = Math.min(Math.max(event.clientY - cartWindowDrag.offsetY, margin), window.innerHeight - rect.height - margin);
+  cartWindow.style.left = `${Math.round(left)}px`;
+  cartWindow.style.top = `${Math.round(top)}px`;
+}
+
+function endCartWindowDrag(event) {
+  if (cartWindowDrag?.pointerId === event.pointerId) cartWindowDrag = null;
+}
+
+function beginCartWindowResize(event) {
+  if (!cartWindow || cartWindow.classList.contains('is-maximized')) return;
+  const rect = cartWindow.getBoundingClientRect();
+  setCartWindowFixedGeometry(rect);
+  cartWindowResizeState = { pointerId: event.pointerId, left: rect.left, top: rect.top, width: rect.width, height: rect.height, startX: event.clientX, startY: event.clientY };
+  cartWindowResize?.setPointerCapture(event.pointerId);
+  event.preventDefault();
+}
+
+function moveCartWindowResize(event) {
+  if (!cartWindowResizeState || cartWindowResizeState.pointerId !== event.pointerId || !cartWindow) return;
+  const state = cartWindowResizeState;
+  const width = Math.min(Math.max(320, state.width + event.clientX - state.startX), window.innerWidth - state.left - 8);
+  const height = Math.min(Math.max(260, state.height + event.clientY - state.startY), window.innerHeight - state.top - 8);
+  cartWindow.style.width = `${Math.round(width)}px`;
+  cartWindow.style.height = `${Math.round(height)}px`;
+}
+
+function endCartWindowResize(event) {
+  if (cartWindowResizeState?.pointerId === event.pointerId) cartWindowResizeState = null;
+}
+
+function toggleCartWindowMaximize() {
+  if (!cartWindow) return;
+  if (cartWindow.classList.contains('is-maximized')) {
+    cartWindow.classList.remove('is-maximized');
+    if (cartWindowGeometry) {
+      cartWindow.style.position = cartWindowGeometry.position;
+      cartWindow.style.left = cartWindowGeometry.left;
+      cartWindow.style.top = cartWindowGeometry.top;
+      cartWindow.style.width = cartWindowGeometry.width;
+      cartWindow.style.height = cartWindowGeometry.height;
+      cartWindow.style.transform = cartWindowGeometry.transform;
+    }
+    cartWindowMaximize?.setAttribute('aria-label', 'Maximize promo products');
+    cartWindowMaximize?.setAttribute('title', 'Maximize');
+  } else {
+    cartWindowGeometry = {
+      position: cartWindow.style.position,
+      left: cartWindow.style.left,
+      top: cartWindow.style.top,
+      width: cartWindow.style.width,
+      height: cartWindow.style.height,
+      transform: cartWindow.style.transform
+    };
+    cartWindow.classList.remove('is-minimized');
+    cartWindow.classList.add('is-maximized');
+    cartWindowMaximize?.setAttribute('aria-label', 'Restore promo products');
+    cartWindowMaximize?.setAttribute('title', 'Restore');
+  }
+}
+
+function closeCartWindow() {
+  if (!cartModal) return;
+  cartModal.classList.remove('show');
+  cartModal.setAttribute('aria-hidden', 'true');
+  cartIcon?.focus();
+}
+
 function openCartModal() {
   currentPage = 1;
   renderCartModal(1);
-  if (cartModal) cartModal.classList.add('show');
+  if (cartModal) {
+    cartModal.classList.add('show');
+    cartModal.setAttribute('aria-hidden', 'false');
+  }
+  cartWindow?.classList.remove('is-minimized');
+  requestAnimationFrame(() => cartWindow?.focus());
 }
 
 if (cartIcon) cartIcon.addEventListener('click', openCartModal);
 if (seeOffersBtn) seeOffersBtn.addEventListener('click', openCartModal);
-if (cartModalClose) cartModalClose.addEventListener('click', () => { if (cartModal) cartModal.classList.remove('show'); });
-if (cartModal) cartModal.addEventListener('click', (e) => { if (e.target === cartModal) cartModal.classList.remove('show'); });
+if (cartModalClose) cartModalClose.addEventListener('click', closeCartWindow);
+if (cartWindowMinimize) cartWindowMinimize.addEventListener('click', () => cartWindow?.classList.toggle('is-minimized'));
+if (cartWindowMaximize) cartWindowMaximize.addEventListener('click', toggleCartWindowMaximize);
+if (cartWindowTitlebar) {
+  cartWindowTitlebar.addEventListener('pointerdown', beginCartWindowDrag);
+  cartWindowTitlebar.addEventListener('pointermove', moveCartWindow);
+  cartWindowTitlebar.addEventListener('pointerup', endCartWindowDrag);
+  cartWindowTitlebar.addEventListener('pointercancel', endCartWindowDrag);
+}
+if (cartWindowResize) {
+  cartWindowResize.addEventListener('pointerdown', beginCartWindowResize);
+  cartWindowResize.addEventListener('pointermove', moveCartWindowResize);
+  cartWindowResize.addEventListener('pointerup', endCartWindowResize);
+  cartWindowResize.addEventListener('pointercancel', endCartWindowResize);
+}
+if (cartModal) cartModal.addEventListener('click', (e) => { if (e.target === cartModal) closeCartWindow(); });
+document.addEventListener('keydown', (event) => {
+  if (event.key === 'Escape' && cartModal?.classList.contains('show')) closeCartWindow();
+});
+window.addEventListener('resize', keepCartWindowInViewport);
 
 window.addEventListener('scroll', () => {
   const cartIconEl = document.getElementById('cartIcon');

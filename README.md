@@ -14,3 +14,8 @@
 ## Promos
 - All the Promos/Links of Buyable products are for third-party sites that i don't have any directly affiliation;
 - All of the Promos are from Brazil, and have some "trust" from the plataform itself and the buyers/users;
+
+## LLMs, Agents and AI
+[llms.txt](./llms.txt)
+[sitemap.xml](./sitemap.xml)
+[skills.md](./skills/skills.md)

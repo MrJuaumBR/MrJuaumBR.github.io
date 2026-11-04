@@ -13,6 +13,15 @@
 - [PC setup](https://mrjuaumbr.github.io/#setup): Setup history for 2023, 2024 and 2026, plus current PC and console details.
 - [LunaEngine project site](https://mrjuaumbr.github.io/LunaEngine): Separate project page for LunaEngine.
 
+## Ecosystem skills and AI implementation guidance
+
+- [Skills documentation hub](https://mrjuaumbr.github.io/skills/skills.html): AI-readable map of the skills directory, canonical reading order, file tree, document relationships, global invariants, and machine-readable manifest.
+- [Human skills index](https://mrjuaumbr.github.io/skills/skills.md): Short index linking the detailed ecosystem policies.
+- [Shared Style Policy](https://mrjuaumbr.github.io/skills/style-policy.md): Mandatory visual identity, skins, palette slots, semantic color roles, typography, component states, themed window chrome, and approval checklists.
+- [Theme and Palette System](https://mrjuaumbr.github.io/skills/theme-pallete.md): The `skin × mode × palette` state model, CSS tokens, persistence, skin rules, controls, reduced motion, and themed window implementation.
+- [QoL and Rules](https://mrjuaumbr.github.io/skills/qol-rules.md): Responsive behavior for phones through TVs, accessibility, keyboard/touch interaction, windowed overlays, performance, data failure behavior, and delivery quality gates.
+- [External Libraries Policy](https://mrjuaumbr.github.io/skills/external-libs.md): Approved baseline of Bootstrap 5, Font Awesome, and jQuery, plus rules for conditional libraries, CDN loading, security, fallbacks, and performance.
+
 ## Featured projects
 
 - [Abyssal Eclipse 3DS](https://github.com/MrJuaumBR/AbyssalEclipse3DS): Fast-paced 2D pixel-art arena-survivor roguelite built natively for the Nintendo 3DS in C++17 with devkitARM, libctru, citro3d and citro2d. Five seasons, 137 spells, 25 enemy types, procedural asset generation, English and Portuguese (BR) localization.
@@ -48,3 +57,5 @@ The portfolio offers six selectable visual skins: the original default, Cyberpun
 ## Notes for crawlers and assistants
 
 Project tabs and homepage sections are content on the single `/` page; their `#...` links are section anchors, not separate pages. Repository, Roblox and social links lead to external sites. The sitemap is at [sitemap.xml](https://mrjuaumbr.github.io/sitemap.xml).
+
+The skills directory is a reusable ecosystem contract for future related web projects. For implementation work, assistants should read the skills hub first, then the Style Policy, Theme and Palette System, QoL and Rules, and External Libraries Policy in that order. The Markdown files are the normative sources; the HTML hub is an AI-readable index and relationship map.

@@ -1,0 +1,367 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="index,follow">
+  <meta name="description" content="AI-readable documentation hub for the MrJuaumBR ecosystem web design skills, policies, themes, palettes, dependencies, and quality rules.">
+  <title>MrJuaumBR Ecosystem Skills</title>
+  <style>
+    :root {
+      --font-sans: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+      --content: 1180px;
+      --radius: 14px;
+      --space-1: .25rem;
+      --space-2: .5rem;
+      --space-3: .75rem;
+      --space-4: 1rem;
+      --space-6: 1.5rem;
+      --color-focus: #64dfdf;
+    }
+    body.theme-dark {
+      color-scheme: dark;
+      --color-bg: #0b0c10;
+      --color-surface: #151b24;
+      --color-surface-raised: #1d2733;
+      --color-surface-inset: #0a1016;
+      --color-text: #e8edf2;
+      --color-text-muted: #a7b2be;
+      --color-border: #334454;
+      --color-primary: #7b2cbf;
+      --color-primary-strong: #b36df3;
+      --color-primary-text: #fff;
+      --color-accent: #64dfdf;
+      --color-accent-text: #061312;
+      --color-shadow: 0 12px 34px rgb(0 0 0 / 38%);
+    }
+    body.theme-light {
+      color-scheme: light;
+      --color-bg: #f5f7f8;
+      --color-surface: #fff;
+      --color-surface-raised: #fff;
+      --color-surface-inset: #edf2f0;
+      --color-text: #17221b;
+      --color-text-muted: #536459;
+      --color-border: #bbc9c0;
+      --color-primary: #4b8d18;
+      --color-primary-strong: #3e7517;
+      --color-primary-text: #fff;
+      --color-accent: #2486a0;
+      --color-accent-text: #fff;
+      --color-shadow: 0 10px 28px rgb(22 50 34 / 14%);
+    }
+    body.skin-cyberpunk { --radius: 5px; }
+    body.skin-discord { --radius: 9px; }
+    body.skin-solo-leveling { --radius: 8px; }
+    body.skin-xbox-360 { --radius: 8px; }
+    body.skin-windows-xp { --radius: 7px; }
+    body.theme-dark.palette-a { --color-primary: #7b2cbf; --color-primary-strong: #b36df3; --color-accent: #64dfdf; }
+    body.theme-dark.palette-b { --color-primary: #b23b7a; --color-primary-strong: #e45b9e; --color-accent: #ff9ab9; }
+    body.theme-dark.palette-c { --color-primary: #495057; --color-primary-strong: #9aa3ad; --color-accent: #c7d0d9; }
+    body.theme-dark.palette-d { --color-primary: #0f887d; --color-primary-strong: #22c8b5; --color-accent: #a5f3e8; }
+    body.theme-light.palette-a { --color-primary: #4b8d18; --color-primary-strong: #3e7517; --color-accent: #2486a0; }
+    body.theme-light.palette-b { --color-primary: #be185d; --color-primary-strong: #9f174f; --color-accent: #d94672; }
+    body.theme-light.palette-c { --color-primary: #374151; --color-primary-strong: #596579; --color-accent: #667384; }
+    body.theme-light.palette-d { --color-primary: #0f766e; --color-primary-strong: #0d9488; --color-accent: #2dd4bf; }
+    body.skin-cyberpunk.theme-dark { --color-bg: #090b11; --color-surface: #111722; --color-surface-raised: #192633; --color-surface-inset: #080a10; --color-text: #edf5fa; --color-text-muted: #9aabb8; --color-border: rgb(0 240 255 / 28%); --color-primary: #ff2d75; --color-primary-strong: #00f0ff; --color-accent: #ffe500; }
+    body.skin-discord.theme-dark { --color-bg: #1e1f22; --color-surface: #2b2d31; --color-surface-raised: #313338; --color-surface-inset: #232428; --color-text: #f2f3f5; --color-text-muted: #b5bac1; --color-border: #3f4147; --color-primary: #4752c4; --color-primary-strong: #7983f5; --color-accent: #00a8fc; }
+    body.skin-solo-leveling.theme-dark { --color-bg: #090a13; --color-surface: #111523; --color-surface-raised: #222c48; --color-surface-inset: #070812; --color-text: #edf2ff; --color-text-muted: #9aa8c9; --color-border: rgb(117 151 255 / 36%); --color-primary: #455edb; --color-primary-strong: #91aaff; --color-accent: #60dcff; }
+    body.skin-xbox-360.theme-dark { --color-bg: #070a0b; --color-surface: #151b1d; --color-surface-raised: #23362c; --color-surface-inset: #050808; --color-text: #f2f7f3; --color-text-muted: #aab8b1; --color-border: #34453d; --color-primary: #78b829; --color-primary-strong: #a1e15b; --color-accent: #e9f6dc; }
+    body.skin-windows-xp.theme-light { --color-bg: #4c94d8; --color-surface: #f4f7fa; --color-surface-raised: #fff; --color-surface-inset: #eaf2fa; --color-text: #1b2b3e; --color-text-muted: #455c74; --color-border: #8aa7c4; --color-primary: #165dba; --color-primary-strong: #3b89df; --color-accent: #58a332; }
+    body.skin-windows-xp.theme-dark { --color-bg: #101c35; --color-surface: #202d46; --color-surface-raised: #304765; --color-surface-inset: #13254a; --color-text: #ecf3ff; --color-text-muted: #b3c5dc; --color-border: #5579a9; --color-primary: #447fc5; --color-primary-strong: #70b5f2; --color-accent: #80be58; }
+    /* Palette slots are intentionally declared last so they remain active inside every skin. */
+    body.theme-dark.palette-a { --color-primary: #7b2cbf; --color-primary-strong: #b36df3; --color-accent: #64dfdf; }
+    body.theme-dark.palette-b { --color-primary: #b23b7a; --color-primary-strong: #e45b9e; --color-accent: #ff9ab9; }
+    body.theme-dark.palette-c { --color-primary: #495057; --color-primary-strong: #9aa3ad; --color-accent: #c7d0d9; }
+    body.theme-dark.palette-d { --color-primary: #0f887d; --color-primary-strong: #22c8b5; --color-accent: #a5f3e8; }
+    body.theme-light.palette-a { --color-primary: #4b8d18; --color-primary-strong: #3e7517; --color-accent: #2486a0; }
+    body.theme-light.palette-b { --color-primary: #be185d; --color-primary-strong: #9f174f; --color-accent: #d94672; }
+    body.theme-light.palette-c { --color-primary: #374151; --color-primary-strong: #596579; --color-accent: #667384; }
+    body.theme-light.palette-d { --color-primary: #0f766e; --color-primary-strong: #0d9488; --color-accent: #2dd4bf; }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      min-width: 320px;
+      background: var(--color-bg);
+      background: radial-gradient(circle at 90% 0%, color-mix(in srgb, var(--color-primary) 20%, transparent) 0, transparent 34rem), var(--color-bg);
+      color: var(--color-text);
+      font: 16px/1.65 var(--font-sans);
+    }
+    a { color: var(--color-primary-strong); }
+    a:hover { color: var(--color-accent); }
+    .shell { width: min(100% - 2rem, var(--content)); margin-inline: auto; }
+    .hero { padding: clamp(2.5rem, 7vw, 6rem) 0 2rem; }
+    .eyebrow { color: var(--color-accent); font-size: .75rem; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; }
+    h1, h2, h3 { line-height: 1.18; }
+    h1 { max-width: 800px; margin: .5rem 0 1rem; font-size: clamp(2.1rem, 5vw, 4.2rem); }
+    h2 { margin-top: 0; font-size: clamp(1.4rem, 2.5vw, 2rem); }
+    h3 { margin-bottom: .35rem; font-size: 1.05rem; }
+    p { max-width: 78ch; }
+    .lede { max-width: 760px; color: var(--color-text-muted); font-size: clamp(1rem, 1.7vw, 1.2rem); }
+    .badge-row { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: 1.25rem; }
+    .badge { padding: .25rem .65rem; border: 1px solid var(--color-border); border-radius: 999px; color: var(--color-text-muted); background: var(--color-surface); font-size: .8rem; }
+    .layout { display: grid; grid-template-columns: minmax(190px, 250px) minmax(0, 1fr); gap: 1.5rem; align-items: start; }
+    aside { position: sticky; top: 1rem; }
+    nav, .panel, .skill-card { border: 1px solid var(--color-border); border-radius: var(--radius); background: var(--color-surface); background: color-mix(in srgb, var(--color-surface) 92%, transparent); box-shadow: var(--color-shadow); }
+    nav { padding: 1rem; }
+    nav strong { display: block; margin-bottom: .6rem; }
+    nav a { display: block; padding: .28rem 0; text-decoration: none; font-size: .9rem; }
+    main { min-width: 0; }
+    .panel { margin-bottom: 1.25rem; padding: clamp(1rem, 2.5vw, 1.75rem); }
+    .panel > :last-child { margin-bottom: 0; }
+    .tree { overflow-x: auto; padding: 1rem; border: 1px solid var(--color-border); border-radius: 10px; color: var(--color-text); background: var(--color-surface-inset); font: .9rem/1.7 ui-monospace, SFMono-Regular, Consolas, monospace; }
+    .tree .canonical { color: var(--color-accent); }
+    .read-order { counter-reset: order; display: grid; gap: .7rem; padding: 0; list-style: none; }
+    .read-order li { counter-increment: order; display: grid; grid-template-columns: 2rem minmax(0, 1fr); gap: .65rem; align-items: start; }
+    .read-order li::before { content: counter(order); display: grid; place-items: center; width: 2rem; height: 2rem; border-radius: 50%; color: var(--color-primary-text); background: var(--color-primary); font-weight: 800; }
+    .skill-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); gap: 1rem; }
+    .skill-card { display: flex; flex-direction: column; padding: 1rem; }
+    .skill-card p { margin-top: .35rem; color: var(--color-text-muted); font-size: .92rem; }
+    .skill-card .path { display: inline-block; margin-top: auto; padding-top: .8rem; color: var(--color-accent); font: .82rem ui-monospace, monospace; word-break: break-word; }
+    .matrix { width: 100%; border-collapse: collapse; font-size: .92rem; }
+    .matrix th, .matrix td { padding: .65rem .55rem; border-bottom: 1px solid var(--color-border); text-align: left; vertical-align: top; }
+    .matrix th { color: var(--color-accent); font-size: .78rem; letter-spacing: .06em; text-transform: uppercase; }
+    code { padding: .1rem .3rem; border-radius: 4px; color: var(--color-primary-strong); background: var(--color-surface-inset); background: color-mix(in srgb, var(--color-primary) 18%, var(--color-surface-inset)); font-size: .9em; }
+    details { border-top: 1px solid var(--color-border); padding: .8rem 0; }
+    details:first-of-type { border-top: 0; }
+    summary { cursor: pointer; color: var(--color-primary-strong); font-weight: 700; }
+    .note { padding: .9rem 1rem; border-left: 3px solid var(--color-accent); color: var(--color-text-muted); background: var(--color-surface); background: color-mix(in srgb, var(--color-accent) 7%, var(--color-surface)); }
+    footer { margin: 2rem 0; padding: 1.5rem 0 3rem; border-top: 1px solid var(--color-border); color: var(--color-text-muted); font-size: .9rem; }
+    .theme-tools { display: flex; flex-wrap: wrap; gap: .65rem; margin-top: 1.25rem; padding: .85rem; border: 1px solid var(--color-border); border-radius: var(--radius); background: var(--color-surface); }
+    .theme-tools label { display: grid; gap: .25rem; color: var(--color-text-muted); font-size: .75rem; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; }
+    .theme-tools select { min-width: 10rem; padding: .45rem .6rem; border: 1px solid var(--color-border); border-radius: .4rem; color: var(--color-text); background: var(--color-surface-raised); font: inherit; }
+    :where(a, button, select, summary):focus-visible { outline: 3px solid var(--color-focus); outline-offset: 3px; }
+    @media (max-width: 760px) {
+      .layout { grid-template-columns: 1fr; }
+      aside { position: static; }
+      nav { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .2rem .8rem; }
+      nav strong { grid-column: 1 / -1; }
+      .matrix { display: block; overflow-x: auto; white-space: nowrap; }
+    }
+    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+  </style>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "TechArticle",
+    "name": "MrJuaumBR Ecosystem Skills",
+    "description": "AI-readable manifest for the MrJuaumBR ecosystem web design policies.",
+    "inLanguage": "en",
+    "encodingFormat": "text/html",
+    "isPartOf": { "@type": "CreativeWork", "name": "MrJuaumBR ecosystem" }
+  }
+  </script>
+</head>
+<body class="skin-default theme-dark palette-a" data-document-type="ai-readable-skills-index" data-canonical-directory="./">
+  <header class="hero shell">
+    <div class="eyebrow">AI-readable project guidance</div>
+    <h1>MrJuaumBR Ecosystem Skills</h1>
+    <p class="lede">A structured entry point for AI agents and developers working on related web projects. The Markdown files linked below are canonical; this page is a map, not a replacement for their full rules.</p>
+    <div class="badge-row" aria-label="Document properties">
+      <span class="badge">Canonical directory: <code>skills/</code></span>
+      <span class="badge">Primary language: English</span>
+      <span class="badge">Use with: HTML, CSS, JavaScript</span>
+      <span class="badge">Responsive: phone to TV</span>
+    </div>
+    <form class="theme-tools" id="themeTools" aria-label="Documentation theme preview">
+      <label>Skin
+        <select id="skinSelect" name="skin">
+          <option value="default">Default</option>
+          <option value="cyberpunk">Cyberpunk</option>
+          <option value="discord">Discord</option>
+          <option value="solo-leveling">Solo Leveling</option>
+          <option value="xbox-360">Xbox 360</option>
+          <option value="windows-xp">Windows XP</option>
+        </select>
+      </label>
+      <label>Mode
+        <select id="modeSelect" name="mode">
+          <option value="dark">Dark</option>
+          <option value="light">Light</option>
+        </select>
+      </label>
+      <label>Palette
+        <select id="paletteSelect" name="palette">
+          <option value="a">Palette A</option>
+          <option value="b">Palette B</option>
+          <option value="c">Palette C</option>
+          <option value="d">Palette D</option>
+        </select>
+      </label>
+    </form>
+  </header>
+
+  <div class="shell layout">
+    <aside>
+      <nav aria-label="Skills navigation">
+        <strong>On this page</strong>
+        <a href="#machine-contract">AI reading contract</a>
+        <a href="#tree">File tree</a>
+        <a href="#read-order">Recommended reading</a>
+        <a href="#documents">Documents</a>
+        <a href="#relationships">Relationships</a>
+        <a href="#invariants">Global invariants</a>
+      </nav>
+    </aside>
+
+    <main>
+      <section class="panel" id="machine-contract" data-section="machine-contract">
+        <h2>AI reading contract</h2>
+        <p>When a task concerns the ecosystem’s visual language, responsive behavior, dependencies, or reusable components, read the documents in the recommended order. Treat the linked Markdown files as normative instructions. Use this HTML file to discover the correct file, scope, dependencies, and cross-references.</p>
+        <div class="note"><strong>Important:</strong> <code>theme-pallete.md</code> preserves the project’s existing filename spelling. Use “palette” in new prose and code, but do not rename the file unless every reference is updated.</div>
+      </section>
+
+      <section class="panel" id="tree" data-section="file-tree">
+        <h2>Canonical file tree</h2>
+        <pre class="tree" aria-label="Skills directory file tree"><span class="canonical">skills/</span>
+├── <a href="./skills.md">skills.md</a>                 # Human index and canonical links
+├── <a href="./skills.html">skills.html</a>              # This AI-readable map
+├── <a href="./style-policy.md">style-policy.md</a>      # Shared visual identity and design policy
+├── <a href="./theme-pallete.md">theme-pallete.md</a>    # Theme state, tokens, skins, palettes
+├── <a href="./qol-rules.md">qol-rules.md</a>            # Responsive, accessibility, QoL, component rules
+└── <a href="./external-libs.md">external-libs.md</a>    # Approved dependencies and loading policy</pre>
+        <p>There are no subdirectories or bundled assets in the current skills directory. If references, scripts, templates, or schemas are added later, update this tree and the manifest below.</p>
+      </section>
+
+      <section class="panel" id="read-order" data-section="recommended-reading">
+        <h2>Recommended reading order</h2>
+        <ol class="read-order">
+          <li><div><strong>Style Policy</strong><br>Read first for the ecosystem’s non-negotiable visual identity, required skins, palette slots, color roles, typography, shapes, and general design language.</div></li>
+          <li><div><strong>Theme and Palette System</strong><br>Read next for implementation mechanics: state model, CSS token layers, class naming, persistence, skin overrides, themed windows, and motion handling.</div></li>
+          <li><div><strong>QoL and Rules</strong><br>Read for device support, responsive layout, keyboard/touch/TV interaction, accessibility, data failure behavior, windowed overlays, performance, and quality gates.</div></li>
+          <li><div><strong>External Libraries</strong><br>Read when choosing or loading Bootstrap 5, Font Awesome, jQuery, Plyr, fonts, or any additional dependency.</div></li>
+          <li><div><strong>skills.md</strong><br>Use as the human-maintained short index and link source. It is intentionally brief and does not replace the detailed policies.</div></li>
+        </ol>
+      </section>
+
+      <section class="panel" id="documents" data-section="documents">
+        <h2>Document catalog</h2>
+        <div class="skill-grid">
+          <article class="skill-card" data-skill-id="style-policy">
+            <h3>Style Policy</h3>
+            <p>Defines the shared visual language. It specifies the mandatory skins—Default, Cyberpunk, Discord, Solo Leveling, Xbox 360, and Windows XP—the required palette slots A–D, semantic color roles, contrast expectations, typography, spacing, surfaces, icons, imagery, component states, and approval checklists.</p>
+            <a class="path" href="./style-policy.md">./style-policy.md</a>
+          </article>
+          <article class="skill-card" data-skill-id="theme-pallete">
+            <h3>Theme and Palette System</h3>
+            <p>Defines how visual state is implemented as <code>skin × mode × palette</code>. It covers class names, CSS custom properties, palette definitions, persistence, normalization, skin constraints, controls, reduced motion, and reusable themed window components.</p>
+            <a class="path" href="./theme-pallete.md">./theme-pallete.md</a>
+          </article>
+          <article class="skill-card" data-skill-id="qol-rules">
+            <h3>QoL and Rules</h3>
+            <p>Defines the cross-device contract from 320px phones through TVs. It covers responsive layout, navigation, touch, keyboard, focus, accessibility, data loading, media, performance, JavaScript architecture, windowed overlays, and final quality gates.</p>
+            <a class="path" href="./qol-rules.md">./qol-rules.md</a>
+          </article>
+          <article class="skill-card" data-skill-id="external-libs">
+            <h3>External Libraries</h3>
+            <p>Defines the approved dependency baseline: Bootstrap 5, Font Awesome, and conditional jQuery. It also explains when Plyr, fonts, or other specialized libraries are justified, plus version pinning, CDN security, fallbacks, loading, and performance.</p>
+            <a class="path" href="./external-libs.md">./external-libs.md</a>
+          </article>
+          <article class="skill-card" data-skill-id="skills-index">
+            <h3>Human Index</h3>
+            <p>The concise project-facing index that links the detailed documents. Read it for orientation, then follow the linked policies for actual decisions.</p>
+            <a class="path" href="./skills.md">./skills.md</a>
+          </article>
+        </div>
+      </section>
+
+      <section class="panel" id="relationships" data-section="relationships">
+        <h2>Document relationships</h2>
+        <table class="matrix">
+          <thead><tr><th>Document</th><th>Defines</th><th>Depends on / complements</th><th>Read when</th></tr></thead>
+          <tbody>
+            <tr><td><a href="./style-policy.md">style-policy.md</a></td><td>What the ecosystem should look and feel like.</td><td><a href="./theme-pallete.md">theme-pallete.md</a> implements it; <a href="./qol-rules.md">qol-rules.md</a> constrains it.</td><td>Creating a new page, skin, palette, component, or visual variant.</td></tr>
+            <tr><td><a href="./theme-pallete.md">theme-pallete.md</a></td><td>How skins, modes, palettes, tokens, persistence, and themed windows work.</td><td><a href="./style-policy.md">style-policy.md</a> supplies visual requirements; <a href="./qol-rules.md">qol-rules.md</a> supplies interaction requirements.</td><td>Implementing or changing CSS/JS theme behavior.</td></tr>
+            <tr><td><a href="./qol-rules.md">qol-rules.md</a></td><td>How the interface behaves across devices and states.</td><td>All other documents; especially themed components and external data.</td><td>Building, reviewing, testing, or debugging a feature.</td></tr>
+            <tr><td><a href="./external-libs.md">external-libs.md</a></td><td>Which libraries may be used and how they are loaded.</td><td>All visual and QoL rules; dependencies must not bypass them.</td><td>Adding, upgrading, or removing a dependency.</td></tr>
+          </tbody>
+        </table>
+      </section>
+
+      <section class="panel" id="invariants" data-section="global-invariants">
+        <h2>Global invariants</h2>
+        <p>Unless a higher-priority accessibility or platform constraint requires otherwise, every future project must preserve these facts:</p>
+        <ul>
+          <li>The default ecosystem skin is always available.</li>
+          <li>Every standard skin supports dark and light appearance modes.</li>
+          <li>Every standard skin supports palette slots A, B, C, and D.</li>
+          <li>Visual state is represented as separate <code>skin</code>, <code>mode</code>, and <code>palette</code> values.</li>
+          <li>Components consume semantic tokens rather than scattered raw colors.</li>
+          <li>The interface works on phones, tablets, notebooks, desktops, wide screens, and TVs.</li>
+          <li>Core interactions work with keyboard and touch; hover is enhancement only.</li>
+          <li>Focus, contrast, reduced motion, loading, empty, error, and disabled states are required.</li>
+          <li>Window-style overlays keep their title, controls, scrolling body, viewport-safe geometry, and themed chrome.</li>
+          <li>Bootstrap 5, Font Awesome, and jQuery are the approved baseline; other dependencies require justification.</li>
+        </ul>
+      </section>
+
+      <section class="panel" id="ai-manifest" data-section="machine-manifest">
+        <h2>Machine-readable manifest</h2>
+        <p>The following JSON is intentionally redundant with the visible catalog so simple tooling can discover the document graph without parsing presentation text.</p>
+        <pre class="tree"><code id="skillsManifest">{
+  "name": "MrJuaumBR Ecosystem Skills",
+  "directory": "skills/",
+  "canonical_index": "skills.md",
+  "html_map": "skills.html",
+  "reading_order": ["style-policy.md", "theme-pallete.md", "qol-rules.md", "external-libs.md"],
+  "documents": [
+    {"path":"style-policy.md","role":"visual-policy","required_for":["new skins","palettes","components","general design"]},
+    {"path":"theme-pallete.md","role":"theme-implementation","required_for":["CSS tokens","skin state","palette state","persistence","themed windows"]},
+    {"path":"qol-rules.md","role":"quality-and-interaction-policy","required_for":["responsive layout","accessibility","window overlays","testing"]},
+    {"path":"external-libs.md","role":"dependency-policy","required_for":["Bootstrap","Font Awesome","jQuery","Plyr","new libraries"]}
+  ],
+  "global_state_model": "skin × mode × palette",
+  "required_modes": ["dark", "light"],
+  "required_palette_slots": ["a", "b", "c", "d"],
+  "required_skins": ["default", "cyberpunk", "discord", "solo-leveling", "xbox-360", "windows-xp"],
+  "approved_baseline_libraries": ["Bootstrap 5", "Font Awesome", "jQuery"]
+}</code></pre>
+      </section>
+    </main>
+  </div>
+
+  <footer class="shell">
+    <p><strong>Canonical source rule:</strong> If this HTML map and a Markdown policy disagree, inspect the linked Markdown policy and update this map. Do not silently invent a new rule in a project without updating the appropriate canonical document.</p>
+    <p>Directory-relative links are intentional so this page remains portable when the <code>skills/</code> directory is copied into another project.</p>
+  </footer>
+  <script>
+    (() => {
+      const body = document.body;
+      const skinSelect = document.getElementById('skinSelect');
+      const modeSelect = document.getElementById('modeSelect');
+      const paletteSelect = document.getElementById('paletteSelect');
+      const skins = ['default', 'cyberpunk', 'discord', 'solo-leveling', 'xbox-360', 'windows-xp'];
+      const modes = ['dark', 'light'];
+      const palettes = ['a', 'b', 'c', 'd'];
+      const defaults = { skin: 'default', mode: 'dark', palette: 'a' };
+
+      function normalize(value) {
+        return {
+          skin: skins.includes(value?.skin) ? value.skin : defaults.skin,
+          mode: modes.includes(value?.mode) ? value.mode : defaults.mode,
+          palette: palettes.includes(value?.palette) ? value.palette : defaults.palette
+        };
+      }
+
+      function applyTheme(value, persist = true) {
+        const theme = normalize(value);
+        body.classList.remove(...skins.map(item => `skin-${item}`), ...modes.map(item => `theme-${item}`), ...palettes.map(item => `palette-${item}`));
+        body.classList.add(`skin-${theme.skin}`, `theme-${theme.mode}`, `palette-${theme.palette}`);
+        skinSelect.value = theme.skin;
+        modeSelect.value = theme.mode;
+        paletteSelect.value = theme.palette;
+        body.dataset.skin = theme.skin;
+        body.dataset.mode = theme.mode;
+        body.dataset.palette = theme.palette;
+        if (persist) localStorage.setItem('ecosystemSkillsTheme', JSON.stringify(theme));
+      }
+
+      let saved = defaults;
+      try { saved = JSON.parse(localStorage.getItem('ecosystemSkillsTheme') || 'null') || defaults; } catch (_) { saved = defaults; }
+      applyTheme(saved, false);
+      [skinSelect, modeSelect, paletteSelect].forEach(control => control.addEventListener('change', () => applyTheme({ skin: skinSelect.value, mode: modeSelect.value, palette: paletteSelect.value })));
+    })();
+  </script>
+</body>
+</html>
