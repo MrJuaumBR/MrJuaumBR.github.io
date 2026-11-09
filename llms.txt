@@ -4,7 +4,7 @@
 
 ## Pages
 
-- [Portfolio home](https://mrjuaumbr.github.io/): Single-page portfolio covering the developer profile, skills, projects, GitHub repositories, contacts, PC setup, favorite games and artists.
+- [Portfolio home](https://mrjuaumbr.github.io/): Single-page portfolio covering the developer profile, skills, projects, GitHub repositories, contacts, PC setup, favorite games and artists, with a footer “Show more” disclosure for database versions.
 - [About](https://mrjuaumbr.github.io/#whoami): Developer background and interests.
 - [Skills](https://mrjuaumbr.github.io/#whatiknow): Python, HTML, CSS, JavaScript, Luau, Blender, Aseprite and 3D printing.
 - [Projects](https://mrjuaumbr.github.io/#projects): Twelve project profiles shown as tabs on the homepage; the tabs are not separate page URLs.
@@ -42,7 +42,7 @@
 
 João Pedro says he has been coding since age 10, starting with Small Basic and Scratch before moving to Luau, Python and JavaScript. The portfolio lists goals including studying Computer Science or Data Science, creating a 2D Python game and improving Python optimization skills.
 
-The portfolio offers six selectable visual skins: the original default, Cyberpunk / Night City, Discord, Solo Leveling, Xbox 360 Dashboard and Windows XP. Each skin has its own color palettes. Seasonal effects are reserved for major holidays. The homepage also includes a setup-photo carousel, favorite-games collection and an endlessly scrolling favorite-artists carousel.
+The portfolio offers eight selectable visual skins: Default, Cyberpunk / Night City, Discord, Solo Leveling, Xbox 360 Dashboard, Windows XP, Piece Ocean, and Kaiju War. Piece Ocean features a clear blue sky, slowly passing clouds, flying birds, and gently animated waves. Kaiju War uses a high-contrast electric-blue default palette with animated Tesla-coil-style lightning rays. Both skins respect reduced-motion preferences. Each skin has its own color palettes. Seasonal effects are reserved for major holidays. The homepage also includes a setup-photo carousel, favorite-games collection and an endlessly scrolling favorite-artists carousel.
 
 ## Public profiles
 
@@ -58,4 +58,4 @@ The portfolio offers six selectable visual skins: the original default, Cyberpun
 
 Project tabs and homepage sections are content on the single `/` page; their `#...` links are section anchors, not separate pages. Repository, Roblox and social links lead to external sites. The sitemap is at [sitemap.xml](https://mrjuaumbr.github.io/sitemap.xml).
 
-The skills directory is a reusable ecosystem contract for future related web projects. For implementation work, assistants should read the skills hub first, then the Style Policy, Theme and Palette System, QoL and Rules, and External Libraries Policy in that order. The Markdown files are the normative sources; the HTML hub is an AI-readable index and relationship map.
+The skills directory is a reusable ecosystem contract for future related web projects. For implementation work, assistants should read the [skills.html hub](https://mrjuaumbr.github.io/skills/skills.html) first, then the Style Policy, Theme and Palette System, QoL and Rules, and External Libraries Policy in that order. The Markdown files are the normative sources; the HTML hub is an AI-readable index and relationship map. The shared skin contract requires calm, reduced-motion-aware Piece Ocean weather animations and vivid blue, reduced-motion-aware Kaiju lightning behind content.

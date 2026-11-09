@@ -889,7 +889,7 @@ tr:hover td {
     background: var(--primary);
     color: white;
 }
-#databaseInfo {
+#moreContent {
     background: var(--surface);
     border-radius: 16px;
     padding: 1.5rem;

@@ -2,11 +2,17 @@
 const menuToggle = document.getElementById('menuToggle');
 const mainNav = document.getElementById('mainNav');
 if (menuToggle && mainNav) {
+  menuToggle.setAttribute('aria-controls', 'mainNav');
+  menuToggle.setAttribute('aria-expanded', 'false');
   menuToggle.addEventListener('click', () => {
-    mainNav.classList.toggle('active');
+    const expanded = !mainNav.classList.contains('active');
+    mainNav.classList.toggle('active', expanded);
+    menuToggle.setAttribute('aria-expanded', String(expanded));
     const icon = menuToggle.querySelector('i');
-    icon.classList.toggle('fa-bars');
-    icon.classList.toggle('fa-times');
+    if (icon) {
+      icon.classList.toggle('fa-bars', !expanded);
+      icon.classList.toggle('fa-times', expanded);
+    }
   });
 }
 
@@ -16,8 +22,7 @@ if (scrollTopBtn) {
   window.addEventListener('scroll', () => {
     if (window.scrollY > 300) scrollTopBtn.classList.add('show');
     else scrollTopBtn.classList.remove('show');
-  });
-  scrollTopBtn.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+  }, { passive: true });
 }
 
 // ===== TABS =====
@@ -37,14 +42,18 @@ document.querySelectorAll('.tab-nav').forEach(tabNav => {
   });
 });
 
-// ===== TOGGLE DATABASE INFO =====
-const toggleBtn = document.getElementById('toggleDatabaseInfo');
-const dbInfo = document.getElementById('databaseInfo');
-if (toggleBtn && dbInfo) {
+// ===== MORE DISCLOSURE =====
+const toggleBtn = document.getElementById('toggleMore');
+const moreContent = document.getElementById('moreContent');
+if (toggleBtn && moreContent) {
   toggleBtn.addEventListener('click', () => {
-    const hidden = dbInfo.hidden;
-    dbInfo.hidden = !hidden;
-    toggleBtn.textContent = hidden ? 'Hide database info' : 'Show database info';
+    const opening = moreContent.hidden;
+    moreContent.hidden = !opening;
+    toggleBtn.setAttribute('aria-expanded', String(opening));
+    const portuguese = document.documentElement.lang === 'pt-BR';
+    toggleBtn.textContent = opening
+      ? (portuguese ? 'Ocultar mais' : 'Hide more')
+      : (portuguese ? 'Mostrar mais' : 'Show more');
   });
 }
 
@@ -81,9 +90,9 @@ if (dropdownToggle && dropdownMenu) {
 
 // ===== SITE SKINS =====
 const skinSelect = document.getElementById('skinSelect');
-const skinClasses = ['skin-default', 'skin-cyberpunk', 'skin-discord', 'skin-solo-leveling', 'skin-xbox-360', 'skin-windows-xp'];
+const skinClasses = ['skin-default', 'skin-cyberpunk', 'skin-discord', 'skin-solo-leveling', 'skin-xbox-360', 'skin-windows-xp', 'skin-piece-ocean', 'skin-kaiju-war'];
 function applySkin(skin, persist = true) {
-  const selected = ['default', 'cyberpunk', 'discord', 'solo-leveling', 'xbox-360', 'windows-xp'].includes(skin) ? skin : 'default';
+  const selected = ['default', 'cyberpunk', 'discord', 'solo-leveling', 'xbox-360', 'windows-xp', 'piece-ocean', 'kaiju-war'].includes(skin) ? skin : 'default';
   document.body.classList.remove(...skinClasses);
   document.body.classList.add(`skin-${selected}`);
   if (skinSelect) skinSelect.value = selected;
@@ -117,9 +126,13 @@ const paletteDefinitions = {
   'windows-xp': [
     { key:'a', name:'Luna Blue', swatch:'#316ac5' }, { key:'b', name:'Olive Green', swatch:'#6f7c36' },
     { key:'c', name:'Silver', swatch:'#74899e' }, { key:'d', name:'Royale Blue', swatch:'#2459a6' }
-  ]
+  ],
+  'piece-ocean':[{key:'a',name:'Monkeyd',swatch:'#d9292f',strong:'#ff6b55',accent:'#ffd166'},{key:'b',name:'Namorange',swatch:'#ff8a00',strong:'#ffad33',accent:'#ffcf66'},{key:'c',name:'Gomu (Purple)',swatch:'#7b3fe4',strong:'#a878ff',accent:'#e0c7ff'},{key:'d',name:'FrankCoke',swatch:'#15a8bd',strong:'#43d6dc',accent:'#f3e5b5'}],
+  'kaiju-war':[{key:'a',name:'Kafka Electric Blue',swatch:'#176dff',strong:'#74c5ff',accent:'#c4ecff'},{key:'b',name:'Tesla Arc Cyan',swatch:'#00a9e8',strong:'#55d9ff',accent:'#b8f2ff'},{key:'c',name:'Kaiju Flare',swatch:'#d43b51',strong:'#ff7182',accent:'#ffc3cb'},{key:'d',name:'Reactor Gold',swatch:'#d58b09',strong:'#ffc247',accent:'#ffe5a3'}]
 };
-const skinDefaults = { default:{mode:'dark',key:'a'}, cyberpunk:{mode:'dark',key:'a'}, discord:{mode:'dark',key:'a'}, 'solo-leveling':{mode:'dark',key:'a'}, 'xbox-360':{mode:'dark',key:'a'}, 'windows-xp':{mode:'light',key:'a'} };
+window.MrJuaumTheme = window.MrJuaumTheme || {};
+window.MrJuaumTheme.paletteDefinitions = paletteDefinitions;
+const skinDefaults = { 'piece-ocean':{mode:'dark',key:'a'}, 'kaiju-war':{mode:'dark',key:'a'}, default:{mode:'dark',key:'a'}, cyberpunk:{mode:'dark',key:'a'}, discord:{mode:'dark',key:'a'}, 'solo-leveling':{mode:'dark',key:'a'}, 'xbox-360':{mode:'dark',key:'a'}, 'windows-xp':{mode:'light',key:'a'} };
 let paletteSelections = {};
 try { paletteSelections = JSON.parse(localStorage.getItem('skinPalettes') || '{}'); } catch (_) { paletteSelections = {}; }
 if (!localStorage.getItem('skinPalettes')) {
@@ -496,13 +509,16 @@ document.addEventListener('keydown', (event) => {
 });
 window.addEventListener('resize', keepCartWindowInViewport);
 
+let cartScrollFrame = false;
 window.addEventListener('scroll', () => {
-  const cartIconEl = document.getElementById('cartIcon');
-  if (cartIconEl) {
-    if (window.scrollY > 300) cartIconEl.classList.add('shift-up');
-    else cartIconEl.classList.remove('shift-up');
-  }
-});
+  if (cartScrollFrame) return;
+  cartScrollFrame = true;
+  requestAnimationFrame(() => {
+    const cartIconEl = document.getElementById('cartIcon');
+    if (cartIconEl) cartIconEl.classList.toggle('shift-up', window.scrollY > 300);
+    cartScrollFrame = false;
+  });
+}, { passive: true });
 
 loadProductsFromPromos();
 
@@ -614,7 +630,7 @@ function renderRepos() {
                     ${repo.language ? `<span><i class="fas fa-circle" style="color:${getLanguageColor(repo.language)}"></i> ${repo.language}</span>` : ''}
                     <span><i class="fas fa-star"></i> ${repo.stargazers_count}</span>
                     <span><i class="fas fa-code-fork"></i> ${repo.forks_count}</span>
-                    <span><i class="fas fa-calendar-alt"></i> ${new Date(repo.updated_at).toLocaleDateString()}</span>
+                    <span><i class="fas fa-calendar-alt"></i> ${new Date(repo.updated_at).toLocaleDateString(document.documentElement.lang || undefined)}</span>
                 </div>
             </div>
         `;

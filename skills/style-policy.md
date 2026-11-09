@@ -609,3 +609,11 @@ Before reusing a component across projects, confirm:
 - It does not introduce untracked external dependencies.
 
 - Its visual differences are implemented as variants, not copied CSS.
+## 11. Added ecosystem skins and floating appearance control
+The standard skin catalog extends with **Piece Ocean** (bright, clear-blue sky; slowly passing soft clouds; small flying seabirds; animated layered ocean waves; and restrained gold accents) and **Kaiju War** (high-contrast defense-force surfaces with vivid electric-blue as the default accent, Kafka-inspired blue energy rays, and Tesla-coil-like pulsing lightning). Use original CSS/SVG effects rather than unlicensed anime artwork or logos. Preserve shared component geometry, readable contrast, dark/light support and palette slots A–D. The skin/palette menu is launched by a round floating bottom-left control and should read as a polished, coherent part of the interface rather than a legacy header dropdown.
+
+Keep Piece Ocean's sky calm and waves continuously but gently animated. Keep Kaiju War's lightning bright and legible against its dark navy environment; blue is palette A and the default Kaiju accent. Decorative animation must not cover text, controls, or focus indicators, and must stop under `prefers-reduced-motion` or an explicit effects-off setting.
+
+
+## Vertical navigation layout
+The shared `.ug-vertical-header` body class is the supported desktop sidebar layout: fixed, accessible navigation on the left with the page content offset, and a compact collapsible top navigation below 900px. A skin may enable it automatically (Discord does in the portfolio). Keep mobile navigation reachable through the menu toggle, account for fixed-header anchor scrolling, and do not let a sidebar obscure the shop or accessibility controls.

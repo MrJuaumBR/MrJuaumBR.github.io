@@ -206,7 +206,7 @@ Apply the active skin, mode, and palette to one stable root, normally `<body>` o
 
 ```
 const VALID = {
-  skins: ['default', 'cyberpunk', 'discord', 'solo-leveling', 'xbox-360', 'windows-xp'],
+  skins: ['default', 'cyberpunk', 'discord', 'solo-leveling', 'xbox-360', 'windows-xp', 'piece-ocean', 'kaiju-war'],
   modes: ['dark', 'light'],
   palettes: ['a', 'b', 'c', 'd']
 };
@@ -382,3 +382,17 @@ Before considering the visual system complete:
 - Verify no skin introduces horizontal page overflow.
 
 - Verify a new skin can be added by defining tokens and scoped overrides without rewriting application logic.
+## 10. Shared universal-global assets and added skin catalog
+Load `/universal-global.css` after project component styles and `/universal-global.js` after the page DOM and existing project scripts. These are the copy-forward skeleton for future ecosystem sites. The floating round appearance launcher is fixed at bottom-left and opens controls for skin, dark/light mode, palette, language, and scroll motion scale (30%, 100%, 170%). Persist validated values and keep the control reachable on touch and keyboard.
+
+The standard skin catalog additionally includes **Piece Ocean** (`skin-piece-ocean`, a clear blue sky, calm passing clouds and birds, animated layered waves, and restrained gold) and **Kaiju War** (`skin-kaiju-war`, high-contrast navy surfaces with vivid Kafka-inspired electric blue as its default accent and animated Tesla-coil-style lightning). Both retain the Default skin, dark/light modes, and palette slots A–D.
+
+The global layer also provides `window.MrJuaumUI.notify(message, {type, duration, progress})` with success/danger/warn/info variants, dismiss control, timed progress and motion-aware entrance, plus `window.MrJuaumUI.openWindow({title, content, width})` with minimize, maximize and close controls. Treat window content as trusted application markup only; sanitize untrusted content. Keep z-indexes, safe-area insets, and mobile geometry centralized.
+
+The `universal-global.js` language setting persists `en` or `pt-BR` and sets `<html lang>`; each project should supply translated copy through `data-i18n` or its own locale dictionary. Do not imply static strings are translated merely because the document language changed.
+
+
+### 10.1 Concrete Piece Ocean palette names and behavior
+`Piece Ocean` ships these four named accent presets in both modes: `Monkeyd`, `Namorange`, `Gomu (Purple)`, and `FrankCoke`. `Kaiju War` supplies `Kafka Electric Blue` (palette A and default), `Tesla Arc Cyan`, `Kaiju Flare`, and `Reactor Gold`. Every preset needs a visible swatch, selected state, semantic primary/strong/accent token values in dark and light modes, and persistence per skin. The appearance window must use the same palette definitions and state controller as the rest of the project, never a second class-only palette implementation.
+
+Implement Piece Ocean waves with subtle looping drift; clouds should pass slowly and birds should cross the open sky without competing with content. Implement Kaiju War rays as vivid, irregular blue electrical flashes with a brighter cyan-white core and blue glow against navy surfaces. Scope every effect to its skin, keep effects behind interactive content, and disable their animation under `prefers-reduced-motion`; retain a static effect silhouette when motion is disabled.

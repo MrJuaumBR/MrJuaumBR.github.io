@@ -299,11 +299,11 @@ Do not autoplay audio. Do not start a background video or continuous particle sy
 
 ## 10. Motion and performance
 
-Animations should communicate a state change or reinforce the visual identity; they should not run continuously just because empty space exists. Honor `prefers-reduced-motion` globally, not only in selected skins.
+Animations should communicate a state change or reinforce the visual identity; they should not run continuously just because empty space exists. Honor `prefers-reduced-motion` globally, not only in selected skins. For the shared skins, Piece Ocean's wave drift and passing clouds/birds should remain slow and calm; Kaiju War's vivid blue lightning may pulse sharply, but must remain behind content and leave text and focus states readable.
 
 Avoid expensive work on scroll and resize. Use passive listeners where appropriate, throttle or debounce layout calculations, and prefer CSS for simple transitions. Clean up event listeners, timers, observers, and media-player instances when a component is destroyed or replaced.
 
-Do not render hundreds of decorative particles on every page without a budget. Keep animated layers `pointer-events: none`, behind content, and removable. Test with CPU throttling and a mobile device profile.
+Do not render hundreds of decorative particles on every page without a budget. Keep animated layers `pointer-events: none`, behind content, and removable. Prefer a few compositor-friendly CSS/SVG layers over repeated DOM particles. Disable continuous skin animation under `prefers-reduced-motion`, leaving a non-animated visual treatment where useful. Test with CPU throttling and a mobile device profile.
 
 ## 11. CSS organization
 
@@ -420,3 +420,17 @@ A future project is ready only after these checks pass:
 - External links are safe and intentional.
 
 - The page remains useful if JavaScript or one third-party service is unavailable.
+## 14. Shared floating controls, motion and ecosystem helpers
+Every project using the universal layer provides the round floating appearance button at bottom-left, a settings panel containing localization (English US and Brazilian Portuguese), skin, palette, appearance mode and scroll animation speed (30%, 100%, 170%). Include safe-area padding and ensure the settings remain usable at 320px. Keep the scroll-to-top control available but hidden until the user scrolls more than 300px; respect reduced-motion preferences. When it appears, lift the cart/shop control to its established upper position.
+
+Avoid scroll jank: keep scroll listeners passive, coalesce visual work with `requestAnimationFrame`, avoid layout reads/writes in repeated handlers, and animate `transform`/`opacity` rather than layout properties. Avoid large fixed background repaints, excessive blur/backdrop-filter on mobile, and continuously animated decorative effects; provide reduced-motion behavior. Load large images lazily and reserve their aspect ratio to prevent layout jumps.
+
+Reusable notifications must include success, danger, warning and informational types, an accessible live region, close button, timed progress indicator, and entrance/exit animation. Reusable windows must have a title bar, minimize/maximize/close actions, bounded viewport geometry and a scrollable body. Use safe DOM construction for untrusted values, Escape dismissal, focus handling, and touch-sized controls.
+
+
+### 14.1 Appearance window contract
+The floating appearance launcher opens a movable app-style window (not a popover). It includes skin selection; explicit dark/light controls; named, swatch-based accent palettes; custom accent color; localization; animated-border toggle; and a visible range slider from 30% through 170% for scroll animation speed. The window has titlebar controls to minimize, maximize/restore, and close, remains within the viewport, and must not cover or disable the shop/cart control when it is closed. Slider changes take effect immediately, persist, and use the same scale for all scroll-to-top timing; 30% means slower than 100%, while 170% means faster.
+
+
+### Vertical header behavior
+The universal CSS supports a reusable `.ug-vertical-header` body class. On wide screens, keep the nav as a fixed left rail and offset the main content; below 900px, restore a compact top header with a keyboard- and touch-operable collapsed menu. Discord skin enables the vertical layout automatically.

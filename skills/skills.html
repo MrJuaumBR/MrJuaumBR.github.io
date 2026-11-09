@@ -157,7 +157,7 @@
   <header class="hero shell">
     <div class="eyebrow">AI-readable project guidance</div>
     <h1>MrJuaumBR Ecosystem Skills</h1>
-    <p class="lede">A structured entry point for AI agents and developers working on related web projects. The Markdown files linked below are canonical; this page is a map, not a replacement for their full rules.</p>
+    <p class="lede">A structured entry point for AI agents and developers working on related web projects. The Markdown files linked below are canonical; this page is a map, not a replacement for their full rules. Public hub: <a href="https://mrjuaumbr.github.io/skills/skills.html">https://mrjuaumbr.github.io/skills/skills.html</a>.</p>
     <div class="badge-row" aria-label="Document properties">
       <span class="badge">Canonical directory: <code>skills/</code></span>
       <span class="badge">Primary language: English</span>
@@ -173,6 +173,8 @@
           <option value="solo-leveling">Solo Leveling</option>
           <option value="xbox-360">Xbox 360</option>
           <option value="windows-xp">Windows XP</option>
+          <option value="piece-ocean">Piece Ocean</option>
+          <option value="kaiju-war">Kaiju War</option>
         </select>
       </label>
       <label>Mode
@@ -218,6 +220,7 @@
 ├── <a href="./skills.md">skills.md</a>                 # Human index and canonical links
 ├── <a href="./skills.html">skills.html</a>              # This AI-readable map
 ├── <a href="./style-policy.md">style-policy.md</a>      # Shared visual identity and design policy
+├── <a href="../universal-global.css">universal-global.css</a> / <a href="../universal-global.js">universal-global.js</a> # shared UI skeleton
 ├── <a href="./theme-pallete.md">theme-pallete.md</a>    # Theme state, tokens, skins, palettes
 ├── <a href="./qol-rules.md">qol-rules.md</a>            # Responsive, accessibility, QoL, component rules
 └── <a href="./external-libs.md">external-libs.md</a>    # Approved dependencies and loading policy</pre>
@@ -240,17 +243,17 @@
         <div class="skill-grid">
           <article class="skill-card" data-skill-id="style-policy">
             <h3>Style Policy</h3>
-            <p>Defines the shared visual language. It specifies the mandatory skins—Default, Cyberpunk, Discord, Solo Leveling, Xbox 360, and Windows XP—the required palette slots A–D, semantic color roles, contrast expectations, typography, spacing, surfaces, icons, imagery, component states, and approval checklists.</p>
+            <p>Defines the shared visual language. It specifies the standard skins, including Piece Ocean's clear sky, slow clouds, birds and animated waves, and Kaiju War's high-contrast electric-blue Tesla-coil lightning; palette slots A–D, semantic color roles, contrast, typography, spacing, surfaces, imagery and component states.</p>
             <a class="path" href="./style-policy.md">./style-policy.md</a>
           </article>
           <article class="skill-card" data-skill-id="theme-pallete">
             <h3>Theme and Palette System</h3>
-            <p>Defines how visual state is implemented as <code>skin × mode × palette</code>. It covers class names, CSS custom properties, palette definitions, persistence, normalization, skin constraints, controls, reduced motion, and reusable themed window components.</p>
+            <p>Defines how visual state is implemented as <code>skin × mode × palette</code>. It covers CSS tokens, palette definitions including Kaiju's default electric-blue slot, persistence, skin constraints, controls, reduced motion and reusable themed windows.</p>
             <a class="path" href="./theme-pallete.md">./theme-pallete.md</a>
           </article>
           <article class="skill-card" data-skill-id="qol-rules">
             <h3>QoL and Rules</h3>
-            <p>Defines the cross-device contract from 320px phones through TVs. It covers responsive layout, navigation, touch, keyboard, focus, accessibility, data loading, media, performance, JavaScript architecture, windowed overlays, and final quality gates.</p>
+            <p>Defines the cross-device contract from 320px phones through TVs. It covers responsive layout, keyboard and touch accessibility, reduced-motion behavior for the animated ocean and lightning skins, performance, data loading, windowed overlays and quality gates.</p>
             <a class="path" href="./qol-rules.md">./qol-rules.md</a>
           </article>
           <article class="skill-card" data-skill-id="external-libs">
@@ -288,9 +291,13 @@
           <li>Every standard skin supports palette slots A, B, C, and D.</li>
           <li>Visual state is represented as separate <code>skin</code>, <code>mode</code>, and <code>palette</code> values.</li>
           <li>Components consume semantic tokens rather than scattered raw colors.</li>
+          <li>Piece Ocean uses a clear sky, slow clouds and flying birds over gently animated waves; Kaiju War uses vivid electric-blue lightning, with blue as its default palette.</li>
           <li>The interface works on phones, tablets, notebooks, desktops, wide screens, and TVs.</li>
+          <li>The <code>.ug-vertical-header</code> layout is a left sidebar on wide screens and a collapsible top nav below 900px; Discord enables it automatically.</li>
+          <li>Keep Scroll-to-top available but hidden until 300px of scrolling; when shown, move the cart/shop button into its upper slot.</li>
           <li>Core interactions work with keyboard and touch; hover is enhancement only.</li>
           <li>Focus, contrast, reduced motion, loading, empty, error, and disabled states are required.</li>
+          <li>Decorative skin animations stay behind content, do not block pointer input, and stop under <code>prefers-reduced-motion</code>.</li>
           <li>Window-style overlays keep their title, controls, scrolling body, viewport-safe geometry, and themed chrome.</li>
           <li>Bootstrap 5, Font Awesome, and jQuery are the approved baseline; other dependencies require justification.</li>
         </ul>
@@ -312,9 +319,10 @@
     {"path":"external-libs.md","role":"dependency-policy","required_for":["Bootstrap","Font Awesome","jQuery","Plyr","new libraries"]}
   ],
   "global_state_model": "skin × mode × palette",
+  "skin_effect_contract": {"piece-ocean":["gentle animated waves","slow passing clouds","flying birds","respect prefers-reduced-motion"],"kaiju-war":["electric-blue default palette A","vivid Tesla-coil-style lightning","respect prefers-reduced-motion"]},
   "required_modes": ["dark", "light"],
   "required_palette_slots": ["a", "b", "c", "d"],
-  "required_skins": ["default", "cyberpunk", "discord", "solo-leveling", "xbox-360", "windows-xp"],
+  "required_skins": ["default", "cyberpunk", "discord", "solo-leveling", "xbox-360", "windows-xp", "piece-ocean", "kaiju-war"],
   "approved_baseline_libraries": ["Bootstrap 5", "Font Awesome", "jQuery"]
 }</code></pre>
       </section>
@@ -323,7 +331,7 @@
 
   <footer class="shell">
     <p><strong>Canonical source rule:</strong> If this HTML map and a Markdown policy disagree, inspect the linked Markdown policy and update this map. Do not silently invent a new rule in a project without updating the appropriate canonical document.</p>
-    <p>Directory-relative links are intentional so this page remains portable when the <code>skills/</code> directory is copied into another project.</p>
+    <p>Directory-relative links are intentional so this page remains portable when the <code>skills/</code> directory is copied into another project. Published skills hub URL: <a href="https://mrjuaumbr.github.io/skills/skills.html">https://mrjuaumbr.github.io/skills/skills.html</a>.</p>
   </footer>
   <script>
     (() => {
@@ -331,7 +339,7 @@
       const skinSelect = document.getElementById('skinSelect');
       const modeSelect = document.getElementById('modeSelect');
       const paletteSelect = document.getElementById('paletteSelect');
-      const skins = ['default', 'cyberpunk', 'discord', 'solo-leveling', 'xbox-360', 'windows-xp'];
+      const skins = ['default', 'cyberpunk', 'discord', 'solo-leveling', 'xbox-360', 'windows-xp', 'piece-ocean', 'kaiju-war'];
       const modes = ['dark', 'light'];
       const palettes = ['a', 'b', 'c', 'd'];
       const defaults = { skin: 'default', mode: 'dark', palette: 'a' };
