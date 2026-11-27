@@ -1,8 +1,9 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="MrJuaumBR's public database of reusable static files and Portuguese memes.">
     <title>Database · MrJuaumBR</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -10,381 +11,328 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
     <link rel="stylesheet" href="/data/css/style.css">
     <style>
-        .logs-container {
-            background: var(--surface);
-            border-radius: 16px;
-            padding: 1rem;
-            margin-top: 1rem;
-            font-family: monospace;
+        :root {
+            --content-max: 82rem;
+            --color-primary-text: #fff;
+            --color-focus: var(--accent, #64dfdf);
+            --color-surface-raised: var(--surface, #273344);
+            --color-surface-inset: var(--bg-dark, #0b0c10);
         }
+
+        body {
+            overflow-x: hidden;
+            scroll-padding-top: 5rem;
+        }
+
+        .container {
+            width: min(100% - 2rem, var(--content-max));
+            max-width: none;
+            margin-inline: auto;
+            padding: 0;
+        }
+
+        .site-header .header-container {
+            width: min(100%, var(--content-max));
+            min-width: 0;
+        }
+
+        .logo a { text-decoration: none; }
+        .main-nav { min-width: 0; }
+        .main-nav a { display: inline-block; min-height: 44px; padding-block: .6rem .25rem; }
+        .menu-toggle, .dropdown-toggle, .btn-outline, .scroll-top, .cart-icon { min-width: 44px; min-height: 44px; }
+
+        .theme-dropdown { z-index: 1100; }
+        .theme-dropdown .dropdown-toggle[aria-expanded="true"] i { transform: rotate(180deg); }
+        .theme-dropdown .dropdown-toggle i { transition: transform .2s ease; }
+        .dropdown-menu {
+            width: min(22rem, calc(100vw - 2rem));
+            max-height: min(78vh, 38rem);
+            overflow-y: auto;
+        }
+        .theme-control { display: grid; gap: .35rem; margin-bottom: .9rem; }
+        .theme-control:last-child { margin-bottom: 0; }
+        .theme-control label, .dropdown-section h4 { font-weight: 700; }
+        .theme-control select { width: 100%; min-height: 44px; }
+        .preset-list { grid-template-columns: repeat(auto-fit, minmax(8.5rem, 1fr)); }
+        .preset-item { min-height: 44px; display: flex; align-items: center; justify-content: center; gap: .4rem; }
+        .palette-swatch { width: .8rem; height: .8rem; border-radius: 50%; background: var(--palette-swatch); border: 1px solid currentColor; flex: 0 0 auto; }
+
+        .page-intro { display: grid; gap: .75rem; }
+        .page-intro h1 { font-size: clamp(1.65rem, 4vw, 2.5rem); color: var(--primary-light); }
+        .page-intro p, .card p { max-width: 70ch; }
+        .section-actions { display: flex; flex-wrap: wrap; gap: .75rem; align-items: center; }
+        .btn-outline { padding: .55rem 1rem; color: var(--text); }
+        .btn-outline:hover, .btn-outline:focus-visible { color: var(--color-primary-text); }
+        .status { min-height: 1.5rem; color: var(--text-muted); }
+        .status[data-state="error"] { color: var(--accent, #ff8cae); }
+        .status[data-state="success"] { color: var(--accent, #64dfdf); }
+
         .overlay {
-            display: none;
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background-color: rgba(0, 0, 0, 0.7);
-            backdrop-filter: blur(4px);
-            z-index: 2000;
-            align-items: center;
-            justify-content: center;
+            padding: 1rem;
+            overflow-y: auto;
+            overscroll-behavior: contain;
         }
+        .overlay[hidden] { display: none; }
         .overlay .menu {
-            background: var(--card-bg);
-            border: 1px solid var(--border);
-            border-radius: 24px;
-            max-width: 900px;
-            width: 90%;
-            max-height: 80vh;
-            overflow-y: auto;
-            padding: 1.5rem;
-            position: relative;
+            width: min(100%, 62rem);
+            max-height: min(90vh, 52rem);
+            top: auto;
             margin: auto;
-            top: 5%;
+            min-width: 0;
         }
-        .overlay .menu-head {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            margin-bottom: 1rem;
-            padding-bottom: 0.5rem;
-            border-bottom: 1px solid var(--border);
+        .menu-head { gap: 1rem; }
+        .menu-head h2 { margin: 0; font-size: clamp(1.15rem, 3vw, 1.5rem); color: var(--primary-light); }
+        .split-view { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(14rem, .8fr); gap: 1rem; align-items: start; }
+        .console { height: min(50vh, 28rem); min-height: 12rem; overflow: auto; background: var(--color-surface-inset, #000); color: var(--accent, #64dfdf); }
+        .console li { margin: .25rem 0; }
+        .console button { min-height: 44px; padding: .6rem .75rem; border-radius: .5rem; color: inherit; }
+        .console button:hover, .console button:focus-visible { background: color-mix(in srgb, var(--primary) 35%, transparent); color: var(--text); }
+        #item-info { min-width: 0; overflow-wrap: anywhere; background: var(--color-surface-raised, var(--surface)); }
+        #item-link { overflow-wrap: anywhere; }
+        .meme-stage { display: grid; place-items: center; min-height: 12rem; }
+        .meme-img { display: block; width: min(100%, 40rem); min-height: 8rem; max-height: min(60vh, 30rem); object-fit: contain; background: var(--color-surface-inset, #222); }
+        .meme-img:not([src]), .meme-img[src=""] { display: none; }
+        .meme-img.is-loading { opacity: .55; }
+        .site-footer { padding-block: 1rem 3rem; }
+        code { overflow-wrap: anywhere; }
+
+        :where(button, a, select):focus-visible {
+            outline: 3px solid var(--color-focus, var(--accent));
+            outline-offset: 3px;
         }
-        .console {
-            background: #000;
-            color: #0f0;
-            padding: 0.5rem;
-            border-radius: 12px;
-            font-family: monospace;
-            height: 400px;
-            overflow-y: auto;
+
+        @media (min-width: 60rem) { .container { width: min(100% - 4rem, var(--content-max)); } }
+        @media (max-width: 48rem) {
+            .site-header { padding-inline: .75rem; }
+            .header-container { gap: .5rem; }
+            .logo-text { font-size: .95rem; }
+            .theme-dropdown { order: 2; margin-inline-start: auto; margin-inline-end: .25rem; }
+            .menu-toggle { order: 3; }
+            .main-nav { order: 4; }
+            .main-nav[hidden] { display: none; }
+            .split-view { grid-template-columns: 1fr; }
+            .card { padding: clamp(1rem, 4vw, 1.5rem); }
+            .card h2 { font-size: clamp(1.35rem, 6vw, 1.8rem); }
+            .overlay { padding: .5rem; }
+            .overlay .menu { width: 100%; max-height: calc(100vh - 1rem); padding: 1rem; border-radius: 1rem; }
         }
-        .console li {
-            list-style: none;
-            margin: 0.5rem 0;
+        @media (max-width: 22rem) {
+            .theme-dropdown { margin-inline-start: 0; }
+            .dropdown-menu { right: -2.5rem; }
+            .section-actions { align-items: stretch; flex-direction: column; }
+            .section-actions .btn-outline { width: 100%; }
         }
-        .console button {
-            background: transparent;
-            border: none;
-            color: #0f0;
-            cursor: pointer;
-            text-align: left;
-            width: 100%;
-            font-family: monospace;
-        }
-        .console button:hover {
-            text-decoration: underline;
-            color: #fff;
-        }
-        #item-info {
-            background: var(--surface);
-            padding: 0.75rem;
-            border-radius: 16px;
-            border-left: 3px solid var(--accent);
-        }
-        .meme-img {
-            max-width: 100%;
-            max-height: 400px;
-            object-fit: contain;
-            border-radius: 16px;
-            margin-top: 1rem;
-            cursor: pointer;
-            background: #222;
-        }
-        #scroll-to-top {
-            display: none;
-        }
-        .btn-outline {
-            background: transparent;
-            border: 1px solid var(--primary);
-            color: var(--primary-light);
-            padding: 0.4rem 1rem;
-            border-radius: 40px;
-            font-weight: 600;
-            cursor: pointer;
-            transition: 0.2s;
-        }
-        .btn-outline:hover {
-            background: var(--primary);
-            color: white;
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; scroll-behavior: auto !important; transition-duration: .01ms !important; }
         }
     </style>
 </head>
-<body class="theme-dark accent-purple">
-    <div class="background"></div>
+<body class="theme-dark accent-purple skin-default">
+    <div class="background" aria-hidden="true"></div>
 
     <header class="site-header">
         <div class="header-container">
-            <div class="logo">
-                <span class="logo-text">MrJuaum<span class="logo-accent">BR</span></span>
-            </div>
+            <div class="logo"><a href="/" aria-label="MrJuaumBR home"><span class="logo-text">MrJuaum<span class="logo-accent">BR</span></span></a></div>
             <div class="theme-dropdown">
-                <button class="dropdown-toggle" id="themeDropdownToggle">
-                    <span>Theme</span>
-                    <i class="fas fa-chevron-down"></i>
+                <button class="dropdown-toggle" id="themeDropdownToggle" type="button" aria-controls="themeDropdownMenu" aria-expanded="false">
+                    <span>Appearance</span><i class="fas fa-chevron-down" aria-hidden="true"></i>
                 </button>
-                <div class="dropdown-menu" id="themeDropdownMenu">
-                    <div class="dropdown-section">
-                        <h4>Color Presets</h4>
-                        <div class="preset-list" id="presetList"></div>
-                    </div>
-                    <div class="dropdown-section">
-                        <h4>Seasonal Effect</h4>
-                        <select id="seasonalSelect" class="seasonal-select">
-                            <option value="none">None</option>
-                            <option value="winter">Winter (snowflakes)</option>
-                            <option value="summer">Summer (sun rays)</option>
-                            <option value="autumn">Autumn (leaves)</option>
-                            <option value="spring">Spring (cherry blossoms)</option>
-                            <option value="christmas">Christmas</option>
-                            <option value="newyear">New Year</option>
-                            <option value="easter">Easter</option>
-                            <option value="matrix">Matrix</option>
-                        </select>
-                    </div>
+                <div class="dropdown-menu" id="themeDropdownMenu" hidden>
+                    <div class="theme-control"><label for="skinSelect">Skin</label><select id="skinSelect">
+                        <option value="default">Default</option><option value="cyberpunk">Cyberpunk</option><option value="discord">Discord</option><option value="solo-leveling">Solo Leveling</option><option value="xbox-360">Xbox 360</option><option value="windows-xp">Windows XP</option><option value="piece-ocean">Piece Ocean</option><option value="kaiju-war">Kaiju War</option>
+                    </select></div>
+                    <div class="dropdown-section"><h4>Dark palettes</h4><div class="preset-list" id="darkPresetList"></div></div>
+                    <div class="dropdown-section"><h4>Light palettes</h4><div class="preset-list" id="lightPresetList"></div></div>
                 </div>
             </div>
-            <button class="menu-toggle" id="menuToggle" aria-label="Menu">
-                <i class="fas fa-bars"></i>
-            </button>
-            <nav class="main-nav" id="mainNav">
+            <button class="menu-toggle" id="menuToggle" type="button" aria-label="Open navigation" aria-controls="mainNav" aria-expanded="false"><i class="fas fa-bars" aria-hidden="true"></i></button>
+            <nav class="main-nav" id="mainNav" aria-label="Primary navigation" hidden>
                 <ul>
-                    <li><a href="/">Home</a></li>
-                    <li><a href="#what">What is this?</a></li>
-                    <li><a href="#how">How it works</a></li>
-                    <li><a href="#use">Can I use it?</a></li>
-                    <li><a href="#files">Files</a></li>
-                    <li><a href="#meme-section">Meme generator</a></li>
+                    <li><a href="#what">Overview</a></li><li><a href="#logs">Logs</a></li><li><a href="#files">Files</a></li><li><a href="#meme-section">Meme generator</a></li>
                 </ul>
             </nav>
         </div>
     </header>
 
-    <button class="scroll-top" id="scrollTop" aria-label="Scroll to top">
-        <i class="fas fa-arrow-up"></i>
-    </button>
-    <button class="cart-icon" id="cartIcon" aria-label="View products">
-        <i class="fas fa-shopping-cart"></i>
-        <span class="cart-badge" id="cartBadge">0</span>
-    </button>
-    <div class="cart-modal" id="cartModal">
-        <div class="cart-modal-content">
-            <div class="cart-modal-header">
-                <h3><i class="fas fa-tag"></i> Promo Products</h3>
-                <button class="cart-modal-close" id="cartModalClose">&times;</button>
-            </div>
-            <div class="cart-modal-body" id="cartModalBody"></div>
-        </div>
-    </div>
+    <button class="scroll-top" id="scrollTop" type="button" aria-label="Scroll to top"><i class="fas fa-arrow-up" aria-hidden="true"></i></button>
+    <button class="cart-icon" id="cartIcon" type="button" aria-label="View promotional products"><i class="fas fa-shopping-cart" aria-hidden="true"></i><span class="cart-badge" id="cartBadge" aria-label="products available">0</span></button>
+    <div class="cart-modal" id="cartModal" aria-hidden="true"><div class="cart-modal-content"><div class="cart-modal-header"><h2><i class="fas fa-tag" aria-hidden="true"></i> Promo Products</h2><button class="cart-modal-close" id="cartModalClose" type="button" aria-label="Close promotional products">&times;</button></div><div class="cart-modal-body" id="cartModalBody"></div></div></div>
 
     <main class="container">
-        <section class="card" id="what">
-            <h2>📁 MrJuaum's Database</h2>
-            <p>Public file hosting for my projects – free to use anywhere. Click on any file to copy its direct URL.</p>
+        <section class="card page-intro" id="what" aria-labelledby="page-title">
+            <h1 id="page-title">MrJuaumBR's Database</h1>
+            <p>Public hosting for static files used by my projects. Browse the catalog, inspect a file, and open its direct URL.</p>
+            <p class="status" id="pageStatus" role="status" aria-live="polite">The catalog is available without requiring an account.</p>
         </section>
 
-        <section class="card" id="logs">
-            <h2>Logs</h2>
-            <button class="btn-outline" onclick="showOrHide('logs_list')">Show/Hide Logs</button>
+        <section class="card" id="logs" aria-labelledby="logs-title">
+            <h2 id="logs-title">Updates</h2>
+            <div class="section-actions"><button class="btn-outline" id="logsToggle" type="button" aria-controls="logs_list" aria-expanded="false">Show update log</button><span class="status" id="logsStatus" role="status" aria-live="polite"></span></div>
             <div id="logs_list" class="logs-container" hidden></div>
         </section>
 
-        <section class="card" id="how">
-            <h2>What is this site?</h2>
-            <p>It's a hosting site for static files: CSS, JavaScript, JSON, images, etc. You can use these files in your own projects for free.</p>
+        <section class="card" id="how" aria-labelledby="how-title">
+            <h2 id="how-title">What is this site?</h2>
+            <p>This is a public host for CSS, JavaScript, JSON, images, and other static project files. The links shown here are intended for reuse in personal and learning projects.</p>
         </section>
 
-        <section class="card" id="use">
-            <h2>How does it work?</h2>
-            <p>All files are publicly accessible. Click "Show Content" to see and copy direct URLs.</p>
-            <button id="scbtn" class="btn-outline" onclick="OverlayOpen('cnt')">Show Content</button>
+        <section class="card" id="files" aria-labelledby="files-title">
+            <h2 id="files-title">Available files</h2>
+            <p>Open the catalog to select an item and view its description and direct URL.</p>
+            <button id="filesOpen" class="btn-outline" type="button" aria-haspopup="dialog">Show content</button>
         </section>
 
-        <div id="cnt" class="overlay">
-            <div class="menu">
-                <div class="menu-head">
-                    <small>Available files</small>
-                    <button class="btn-outline" onclick="OverlayOpen('cnt')">Close</button>
-                </div>
-                <p>Click a file to see its details and copy the link.</p>
-                <div style="display: flex; gap: 1rem; flex-wrap: wrap;">
-                    <div style="flex: 2;">
-                        <ul id="cnt_list" class="console"></ul>
-                    </div>
-                    <div style="flex: 1;">
-                        <div id="item-info" hidden>
-                            <small id="item-id"></small><br>
-                            <span id="item-title"></span><br>
-                            <small id="item-desc"></small><br>
-                            <span>Link: <a id="item-link" target="_blank">Copy URL</a></span>
-                        </div>
-                    </div>
-                </div>
-            </div>
+        <div id="cnt" class="overlay" hidden>
+            <section class="menu" role="dialog" aria-modal="true" aria-labelledby="files-dialog-title" tabindex="-1">
+                <div class="menu-head"><h2 id="files-dialog-title">Available files</h2><button class="btn-outline overlay-close" type="button">Close</button></div>
+                <p>Select a file to see its details and direct URL.</p>
+                <div class="split-view"><div><ul id="cnt_list" class="console" aria-label="Available files"></ul><p id="filesStatus" class="status" role="status" aria-live="polite"></p></div><div id="item-info" hidden><strong id="item-title"></strong><p id="item-desc"></p><small id="item-id"></small><p>Direct URL: <a id="item-link" target="_blank" rel="noopener noreferrer"></a></p></div></div>
+            </section>
         </div>
 
-        <section class="card" id="meme-section">
-            <h2>🎭 Meme generator (PT-BR)</h2>
-            <p>Random memes from the database's JSON file.</p>
-            <button class="btn-outline" onclick="OverlayOpen('meme')">Generate a meme</button>
+        <section class="card" id="meme-section" aria-labelledby="meme-title">
+            <h2 id="meme-title">Meme generator (PT-BR)</h2>
+            <p>Get a random Portuguese meme from the database JSON file.</p>
+            <button id="memeOpen" class="btn-outline" type="button" aria-haspopup="dialog">Generate a meme</button>
         </section>
-        <div id="meme" class="overlay">
-            <div class="menu">
-                <div class="menu-head">
-                    <small>Memes (PT-BR)</small>
-                    <button class="btn-outline" onclick="OverlayOpen('meme')">Close</button>
-                </div>
-                <p>A random meme in Portuguese!</p>
-                <small>Want the full list? <button class="btn-outline" onclick="hideandopen()">Click here</button></small><br>
-                <button class="btn-outline" onclick="GetMemes()">Generate new meme</button>
-                <div style="text-align: center;">
-                    <img src="" onclick="GetMemes()" id="meme-img" class="meme-img" title="Click to get another meme">
-                </div>
-            </div>
+        <div id="meme" class="overlay" hidden>
+            <section class="menu" role="dialog" aria-modal="true" aria-labelledby="meme-dialog-title" tabindex="-1">
+                <div class="menu-head"><h2 id="meme-dialog-title">Memes (PT-BR)</h2><button class="btn-outline overlay-close" type="button">Close</button></div>
+                <p id="memeStatus" class="status" role="status" aria-live="polite">Ready to generate a meme.</p>
+                <div class="section-actions"><button id="memeGenerate" class="btn-outline" type="button">Generate another meme</button><button id="memeFiles" class="btn-outline" type="button">Open file catalog</button></div>
+                <div class="meme-stage"><img id="meme-img" class="meme-img" alt="" hidden></div>
+            </section>
         </div>
 
-        <footer class="site-footer">
-            <p>MrJuaumBR · 2026</p>
-            <button class="btn-outline" id="toggleDatabaseInfo">Show database info</button>
-            <div id="databaseInfo" hidden>
-                <p>Root data directory: <code>/data/</code></p>
-                <p>Meme JSON: <code>/database/data/memes-pt-br.json</code></p>
-            </div>
-        </footer>
+        <footer class="site-footer"><p>MrJuaumBR · 2026</p><button class="btn-outline" id="toggleDatabaseInfo" type="button" aria-controls="databaseInfo" aria-expanded="false">Show database info</button><div id="databaseInfo" hidden><p>Root data directory: <code>/database/data/</code></p><p>Meme JSON: <code>/database/data/memes-pt-br.json</code></p></div></footer>
     </main>
 
     <script src="/data/js/promo.js"></script>
     <script src="/data/js/main.js"></script>
-    <script src="https://mrjuaumbr.github.io/StylingSomething.github.io/data/script.js"></script>
-    
     <script>
-        const dataJSON = {
-            "free": [
-                {"name":"style.css","path":"/data/css/style.css","type":"css","desc":"Main theme stylesheet"},
-                {"name":"styling.css","path":"/data/css/styling.css","type":"css","desc":"Legacy gradients"},
-                {"name":"main.js","path":"/data/js/main.js","type":"js","desc":"Main site JavaScript"},
-                {"name":"promo.js","path":"/data/js/promo.js","type":"js","desc":"Product data"},
-                {"name":"LunaEngine","path":"https://mrjuaumbr.github.io/LunaEngine","type":"site","desc":"2D game engine in Python"},
-                {"name":"memes-pt-br.json","path":"/database/data/memes-pt-br.json","type":"json","desc":"PT-BR meme image URLs"},
-                {"name":"colors.json","path":"/data/colors.json","type":"json","desc":"RGB colors list"},
-                {"name":"abyssal eclipse news","path":"/data/news-abyssaleclipse.json","type":"json","desc":"News for Abyssal Eclipse"}
-            ],
-            "logs": [
-                {"date":"30/09/24 14:34","text":"Updated the Database and Mainpage."},
-                {"date":"31/08/24 14:34","text":"Updated and moved PyMaxEngine."},
-                {"date":"09/07/23 16:07","text":"Bug fixes, added pyEncrypt.py"},
-                {"date":"07/07/23 18:36","text":"Colors json, PyMaxEngine and deleted PooPEngine 2"},
-                {"date":"02/06/23 08:41","text":"Content updated, bug fixes and some improvements."},
-                {"date":"01/06/23 09:17","text":"Memes page and new memes."},
-                {"date":"11/05/26 15:30","text":"Added LunaEngine link and StylingSomething script."},
-                {"date":"11/05/26 15:25","text":"Revamped database.html with integrated theme and file browser."}
-            ]
-        };
+        (() => {
+            'use strict';
+            const dataJSON = {
+                free: [
+                    { name: 'style.css', path: '/data/css/style.css', type: 'CSS', desc: 'Main theme stylesheet' },
+                    { name: 'styling.css', path: '/data/css/styling.css', type: 'CSS', desc: 'Legacy gradients and styling helpers' },
+                    { name: 'main.js', path: '/data/js/main.js', type: 'JavaScript', desc: 'Shared site behavior' },
+                    { name: 'promo.js', path: '/data/js/promo.js', type: 'JavaScript', desc: 'Promotional product data' },
+                    { name: 'LunaEngine', path: '/LunaEngine', type: 'Site', desc: '2D game engine in Python' },
+                    { name: 'memes-pt-br.json', path: '/database/data/memes-pt-br.json', type: 'JSON', desc: 'PT-BR meme image URLs' },
+                    { name: 'colors.json', path: '/database/data/colors.json', type: 'JSON', desc: 'RGB color list' },
+                    { name: 'news-abyssaleclipse.json', path: '/database/data/news-abyssaleclipse.json', type: 'JSON', desc: 'Abyssal Eclipse news' }
+                ],
+                logs: [
+                    { date: '30/09/24 14:34', text: 'Updated the Database and Mainpage.' },
+                    { date: '31/08/24 14:34', text: 'Updated and moved PyMaxEngine.' },
+                    { date: '09/07/23 16:07', text: 'Bug fixes and added pyEncrypt.py.' },
+                    { date: '07/07/23 18:36', text: 'Added colors JSON and PyMaxEngine.' },
+                    { date: '02/06/23 08:41', text: 'Content update, bug fixes, and improvements.' },
+                    { date: '01/06/23 09:17', text: 'Added the memes page and new memes.' },
+                    { date: '11/05/26 15:30', text: 'Added the LunaEngine link and StylingSomething script.' },
+                    { date: '11/05/26 15:25', text: 'Revamped database.html with an integrated theme and file browser.' }
+                ]
+            };
+            const $ = (selector, root = document) => root.querySelector(selector);
+            const all = (selector, root = document) => [...root.querySelectorAll(selector)];
+            let lastTrigger = null;
 
-        window.GetMemes = function() {
-            fetch('/database/data/memes-pt-br.json')
-                .then(response => response.json())
-                .then(data => {
-                    const meme = data[Math.floor(Math.random() * data.length)];
-                    const img = document.getElementById('meme-img');
-                    if (img) img.src = meme;
-                })
-                .catch(err => {
-                    const img = document.getElementById('meme-img');
-                    if (img) img.src = 'https://placehold.co/600x400?text=Error+loading+meme';
+            const setStatus = (element, message, state = '') => {
+                if (!element) return;
+                element.textContent = message;
+                if (state) element.dataset.state = state; else delete element.dataset.state;
+            };
+            const setDisclosure = (button, element, open) => {
+                if (!button || !element) return;
+                element.hidden = !open;
+                button.setAttribute('aria-expanded', String(open));
+            };
+
+            const themeToggle = $('#themeDropdownToggle');
+            const themeMenu = $('#themeDropdownMenu');
+            const setThemeMenu = (open, returnFocus = false) => {
+                if (!themeToggle || !themeMenu) return;
+                themeMenu.hidden = !open;
+                themeMenu.classList.toggle('show', open);
+                themeToggle.setAttribute('aria-expanded', String(open));
+                if (returnFocus) themeToggle.focus();
+            };
+            themeToggle?.addEventListener('click', () => setThemeMenu(themeMenu.hidden));
+            document.addEventListener('click', event => { if (themeMenu && !themeMenu.contains(event.target) && !themeToggle?.contains(event.target)) setThemeMenu(false); });
+
+            const renderLogs = () => {
+                const list = $('#logs_list');
+                if (!list) return;
+                const ordered = document.createDocumentFragment();
+                const ol = document.createElement('ol');
+                dataJSON.logs.forEach(log => { const li = document.createElement('li'); const strong = document.createElement('strong'); strong.textContent = log.date; li.append(strong, ` — ${log.text}`); ol.appendChild(li); });
+                ordered.appendChild(ol); list.replaceChildren(ordered);
+            };
+            $('#logsToggle')?.addEventListener('click', event => {
+                const opening = $('#logs_list')?.hidden;
+                setDisclosure(event.currentTarget, $('#logs_list'), opening);
+                if (opening) { renderLogs(); setStatus($('#logsStatus'), `${dataJSON.logs.length} updates shown.`, 'success'); }
+            });
+
+            const getDirectUrl = path => new URL(path, window.location.origin).href;
+            const renderFiles = () => {
+                const list = $('#cnt_list');
+                if (!list) return;
+                const fragment = document.createDocumentFragment();
+                dataJSON.free.forEach((file, index) => {
+                    const li = document.createElement('li');
+                    const button = document.createElement('button');
+                    button.type = 'button'; button.dataset.index = String(index); button.textContent = `${file.name} · ${file.type}`;
+                    li.appendChild(button); fragment.appendChild(li);
                 });
-        };
+                list.replaceChildren(fragment);
+                setStatus($('#filesStatus'), `${dataJSON.free.length} files available.`, 'success');
+            };
+            const showFile = index => {
+                const file = dataJSON.free[index]; if (!file) return;
+                $('#item-title').textContent = file.name;
+                $('#item-desc').textContent = file.desc;
+                $('#item-id').textContent = `ID ${index} · ${file.type}`;
+                const link = $('#item-link'); link.href = getDirectUrl(file.path); link.textContent = link.href;
+                $('#item-info').hidden = false;
+            };
+            $('#cnt_list')?.addEventListener('click', event => { const button = event.target.closest('button[data-index]'); if (button) showFile(Number(button.dataset.index)); });
 
-        window.GetClickedSpan = function(index) {
-            const item = dataJSON.free[index];
-            if (!item) return;
-            const infoDiv = document.getElementById('item-info');
-            const titleSpan = document.getElementById('item-title');
-            const linkAnchor = document.getElementById('item-link');
-            const idSpan = document.getElementById('item-id');
-            const descSmall = document.getElementById('item-desc');
-            
-            titleSpan.textContent = `📄 ${item.name}`;
-            linkAnchor.href = item.path;
-            linkAnchor.textContent = item.path;
-            idSpan.textContent = `ID: ${index}  |  Type: ${item.type}`;
-            descSmall.textContent = `Description: ${item.desc || 'No description'}`;
-            infoDiv.hidden = false;
-        };
-
-        window.getFiles = function() {
-            const listContainer = document.getElementById('cnt_list');
-            listContainer.innerHTML = '';
-            dataJSON.free.forEach((file, idx) => {
-                const li = document.createElement('li');
-                const btn = document.createElement('button');
-                btn.textContent = file.name;
-                btn.onclick = () => GetClickedSpan(idx);
-                li.appendChild(btn);
-                listContainer.appendChild(li);
+            const overlays = all('.overlay');
+            const closeOverlay = overlay => { if (!overlay) return; overlay.hidden = true; overlay.style.display = ''; if (lastTrigger) lastTrigger.focus(); };
+            const openOverlay = (id, trigger) => { const overlay = document.getElementById(id); if (!overlay) return; lastTrigger = trigger || document.activeElement; overlay.hidden = false; overlay.style.display = 'flex'; if (id === 'cnt') renderFiles(); requestAnimationFrame(() => overlay.querySelector('[role="dialog"]')?.focus()); };
+            $('#filesOpen')?.addEventListener('click', event => openOverlay('cnt', event.currentTarget));
+            $('#memeOpen')?.addEventListener('click', event => { openOverlay('meme', event.currentTarget); loadMeme(); });
+            $('#memeFiles')?.addEventListener('click', () => { closeOverlay($('#meme')); openOverlay('cnt', $('#memeFiles')); });
+            overlays.forEach(overlay => {
+                overlay.addEventListener('click', event => { if (event.target === overlay || event.target.closest('.overlay-close')) closeOverlay(overlay); });
+                overlay.addEventListener('keydown', event => { if (event.key === 'Escape') closeOverlay(overlay); });
             });
-        };
 
-        window.getLogs = function() {
-            const logsDiv = document.getElementById('logs_list');
-            logsDiv.innerHTML = '';
-            const ol = document.createElement('ol');
-            dataJSON.logs.forEach(log => {
-                const li = document.createElement('li');
-                li.innerHTML = `<strong>${log.date}</strong> — ${log.text}`;
-                ol.appendChild(li);
-            });
-            logsDiv.appendChild(ol);
-        };
+            const loadMeme = async () => {
+                const image = $('#meme-img'); const status = $('#memeStatus');
+                if (!image || !status) return;
+                image.hidden = true; image.removeAttribute('src'); image.classList.add('is-loading'); setStatus(status, 'Loading a meme…');
+                try {
+                    const response = await fetch('/database/data/memes-pt-br.json', { cache: 'no-cache' });
+                    if (!response.ok) throw new Error(`HTTP ${response.status}`);
+                    const memes = await response.json();
+                    if (!Array.isArray(memes) || !memes.length || typeof memes[Math.floor(Math.random() * memes.length)] !== 'string') throw new Error('Invalid meme data');
+                    const url = memes[Math.floor(Math.random() * memes.length)];
+                    image.onload = () => { image.hidden = false; image.classList.remove('is-loading'); setStatus(status, 'Meme loaded. Click “Generate another meme” for a new one.', 'success'); };
+                    image.onerror = () => { image.hidden = true; image.classList.remove('is-loading'); setStatus(status, 'The meme image could not be loaded. Try generating another one.', 'error'); };
+                    image.src = url; image.alt = 'Random Portuguese meme';
+                } catch (error) {
+                    image.hidden = true; image.classList.remove('is-loading'); setStatus(status, 'The meme service is unavailable right now. Try again later.', 'error');
+                }
+            };
+            $('#memeGenerate')?.addEventListener('click', loadMeme);
 
-        window.showOrHide = function(id) {
-            const element = document.getElementById(id);
-            if (element.hidden) {
-                element.hidden = false;
-                if (id === 'logs_list') getLogs();
-            } else {
-                element.hidden = true;
-            }
-        };
-
-        window.OverlayOpen = function(id) {
-            const overlay = document.getElementById(id);
-            if (!overlay) return;
-            const isVisible = overlay.style.display === 'flex';
-            if (isVisible) {
-                overlay.style.display = 'none';
-            } else {
-                overlay.style.display = 'flex';
-                if (id === 'cnt') getFiles();
-                if (id === 'meme') GetMemes();
-            }
-        };
-
-        window.hideandopen = function() {
-            OverlayOpen('meme');
-            OverlayOpen('cnt');
-        };
-
-        document.addEventListener('DOMContentLoaded', () => {
-            const logsDiv = document.getElementById('logs_list');
-            if (logsDiv) logsDiv.hidden = true;
-            
-            document.querySelectorAll('.overlay').forEach(overlay => {
-                overlay.addEventListener('click', (e) => {
-                    if (e.target === overlay) overlay.style.display = 'none';
-                });
-            });
-        });
-
-        const toggleDbInfo = document.getElementById('toggleDatabaseInfo');
-        const dbInfoDiv = document.getElementById('databaseInfo');
-        if (toggleDbInfo && dbInfoDiv) {
-            toggleDbInfo.addEventListener('click', () => {
-                dbInfoDiv.hidden = !dbInfoDiv.hidden;
-                toggleDbInfo.textContent = dbInfoDiv.hidden ? 'Show database info' : 'Hide database info';
-            });
-        }
+            const infoToggle = $('#toggleDatabaseInfo'); const info = $('#databaseInfo');
+            infoToggle?.addEventListener('click', () => { const opening = info.hidden; setDisclosure(infoToggle, info, opening); infoToggle.textContent = opening ? 'Hide database info' : 'Show database info'; });
+            document.addEventListener('keydown', event => { if (event.key === 'Escape') setThemeMenu(false, true); });
+        })();
     </script>
 </body>
 </html>
