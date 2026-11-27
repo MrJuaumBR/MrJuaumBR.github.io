@@ -15,6 +15,7 @@
 
 ## Ecosystem skills and AI implementation guidance
 
+- [Enter Point of The Skills](https://mrjuaumbr.github.io/skills/readme.md): AI/Human Readable entry point and small instruction sector of redirection to files;
 - [Skills documentation hub](https://mrjuaumbr.github.io/skills/skills.html): AI-readable map of the skills directory, canonical reading order, file tree, document relationships, global invariants, and machine-readable manifest.
 - [Human skills index](https://mrjuaumbr.github.io/skills/skills.md): Short index linking the detailed ecosystem policies.
 - [Shared Style Policy](https://mrjuaumbr.github.io/skills/style-policy.md): Mandatory visual identity, skins, palette slots, semantic color roles, typography, component states, themed window chrome, and approval checklists.
