@@ -1,6 +1,6 @@
 # QoL and Rules
 
-> Quality-of-life, responsive, accessibility, maintainability, and ecosystem rules for every future web project.
+> Quality-of-life, responsive, accessibility, maintainability, loading, and interaction rules for every future web project. Visual skin catalogs are project-specific; usability contracts are shared.
 
 ## 1. Core principle
 
@@ -91,6 +91,12 @@ Do not create a navigation that is visually hidden but still keyboard-focusable.
 
 Dense tabs may become a contained horizontal scroll strip, as used by some of the portfolio skins. Preserve visible active state, allow keyboard focus, and do not make the user guess that the strip scrolls. If there is enough space, use a two-column or vertical tab layout; at smaller widths, switch to a scrollable strip or a native select.
 
+### 3.4 Side-by-side layouts and narrow screens
+
+Use a side-by-side or split-pane layout when two related pieces of information benefit from direct comparison, such as settings beside a live preview, a list beside selected-item details, or source beside output. Let content determine the split ratio, set `min-width: 0` on panes, and keep scrolling local to a pane only when that is clearer than page scrolling.
+
+On narrow phones, collapse the split into a readable vertical flow, tabs, or a disclosure; do not squeeze paragraphs and controls into narrow columns merely to preserve a desktop screenshot. A compact two-column layout is appropriate on small screens only for short, independently labeled items such as paired settings or small metrics. Never create page-level horizontal overflow.
+
 ## 4. Touch, keyboard, and TV interaction
 
 Assume there is no mouse. Every important action must work through touch and keyboard.
@@ -144,7 +150,7 @@ For interactive components:
 
 - error states need a human-readable explanation and a retry or fallback when possible.
 
-The current site has a good foundation in `aria-label`, `aria-expanded`, `aria-current`, `hidden`, lazy loading, and reduced-motion selectors. Preserve those patterns, but audit every dynamically generated control and ensure all generated HTML is escaped or created through DOM APIs.
+The current site has a good foundation in `aria-label`, `aria-expanded`, `aria-current`, `hidden`, lazy loading, and reduced-motion selectors. Preserve those patterns, but audit every dynamically generated control and ensure all generated HTML is escaped or created through DOM APIs. Skeleton placeholders, menus, tooltips, custom selects, and sliders must expose their state and accessible names without adding noisy announcements.
 
 ## 6. Theme and palette integration
 
@@ -152,13 +158,13 @@ Every page and component must consume the shared theme/palette tokens defined in
 
 For every component, verify at least:
 
-- default skin, dark mode, palette A;
+- the site's own project-default skin, mode, and palette;
 
-- default skin, light mode, palette A;
+- light and dark mode where the site offers both;
 
-- one alternate skin in both modes;
+- at least one additional skin in both modes when the site exposes skin switching;
 
-- one high-saturation palette;
+- one expressive or high-saturation palette when the site exposes palette choices;
 
 - loading, empty, error, disabled, hover, focus, active, and selected states.
 
@@ -190,9 +196,33 @@ Use stable, reusable component patterns for the recurring ecosystem content:
 
 - media players.
 
-Each component should document its required markup, states, events, and theme tokens. Keep content data separate from rendering logic when a list is dynamic. The portfolio’s games, artists, promotional products, repositories, and project panels are good candidates for this separation.
+Each component should document its required markup, states, events, and theme tokens. Keep content data separate from rendering logic when a list is dynamic. The portfolio's games, artists, promotional products, repositories, and project panels are good candidates for this separation. Prefer the interaction and visual patterns below when they improve clarity; use them selectively rather than decorating every control.
 
 Do not hide important information inside a hover-only overlay. Do not replace readable text with icons on smaller screens without an accessible label. Do not use emoji as a required functional icon when Font Awesome or a semantic text label is available.
+
+### 7.1 Skeleton loading and reveal
+
+Render the page shell and meaningful structure immediately; do not leave the site or a major content region blank while data, images, or a component loads. Use a themed skeleton that approximates the final content's dimensions and hierarchy, reserve media aspect ratios, and replace the skeleton when real content is ready. Mark the updating region with `aria-busy="true"` while loading and provide one concise status announcement where useful. Do not expose every decorative skeleton bar as separate content to assistive technology. A shimmer/reveal is optional, not required for meaning; keep it subtle and honor reduced motion. If loading fails, replace the skeleton with a clear error, retry, or fallback rather than leaving an indefinite placeholder.
+
+### 7.2 Theme-aware tooltips
+
+Tooltips should use the site's semantic surface, text, border, shadow, and accent tokens, so their colors and shape fit the active skin and palette. Provide the same information on keyboard focus as on hover; on touch, use a tap-operable disclosure or an inline/help alternative. Associate descriptive tooltip text with its trigger using an appropriate accessible relationship such as `aria-describedby`. Do not put required instructions, labels, or essential content only in a tooltip. Keep it within the viewport, avoid pointer gaps that cause flicker, and dismiss it predictably.
+
+### 7.3 Magnetic and other sliders
+
+Use a slider as the standard control when the user chooses a continuous or stepped value (for example, zoom, speed, volume, or a range filter). Prefer a magnetic/snapping treatment when it makes target values easier to understand; keep a native `<input type="range">` as the accessible source of truth where practical. Provide a programmatic label, meaningful min/max/step, visible current value or scale labels, clear focus and thumb states, and keyboard operation. Support touch and pointer input; never make dragging the only way to set the value. Respect the active skin/palette and reduced motion. The React Bits Comet Dial can inspire a specialized dial-like presentation, but it must preserve these slider semantics.
+
+### 7.4 Dropdown menus and enhanced selects
+
+Use a dropdown menu for a small set of related actions or navigation choices, and a select/listbox for choosing a value. Theme the surface, separators, selected/disabled states, focus ring, and shadow with semantic tokens. Open from a real button with an accessible name and an exposed expanded state; support keyboard navigation, Escape dismissal, appropriate focus return, and touch. Prefer a native `<select>` when it is sufficient; if using a custom select such as React Bits Glide Select, preserve label, value, form submission, disabled state, and keyboard behavior. Do not add ARIA menu roles to ordinary links or options unless implementing the corresponding keyboard interaction model.
+
+### 7.5 Branched menus and nested navigation
+
+Use a branched menu only when the information architecture genuinely has expandable levels. Make parent/expanded state explicit, keep each branch reachable by keyboard and touch, and show clear connectors or hierarchy cues without relying on color alone. Avoid deep nesting; provide a useful mobile presentation and close behavior. React Bits Branched Menu is a visual reference, not a requirement to adopt a new framework.
+
+### 7.6 Spring checks and task controls
+
+Animated checkboxes may reinforce a completed task, but use a native checkbox or equivalent semantic control as the state source. Expose checked/unchecked state, label the task, support keyboard/touch, and make completion understandable without animation or color. Keep spring motion brief and disable it under reduced motion.
 
 External links opened in a new tab should normally include `rel="noopener noreferrer"` when appropriate. Link text should tell the user where it goes; “link” alone is not descriptive enough.
 
@@ -299,7 +329,7 @@ Do not autoplay audio. Do not start a background video or continuous particle sy
 
 ## 10. Motion and performance
 
-Animations should communicate a state change or reinforce the visual identity; they should not run continuously just because empty space exists. Honor `prefers-reduced-motion` globally, not only in selected skins. For the shared skins, Piece Ocean's wave drift and passing clouds/birds should remain slow and calm; Kaiju War's vivid blue lightning may pulse sharply, but must remain behind content and leave text and focus states readable.
+Animations should communicate a state change or reinforce the visual identity; they should not run continuously just because empty space exists. Honor `prefers-reduced-motion` globally, not only in selected skins. Use each site's active skin, mode, and palette to theme its animated background. On the main site, One Piece Ocean's waves and clouds/birds should move slowly and naturally; Kaiju War's lightning may pulse more sharply, but must derive its colors from the active palette and remain behind content with readable text and focus states.
 
 Avoid expensive work on scroll and resize. Use passive listeners where appropriate, throttle or debounce layout calculations, and prefer CSS for simple transitions. Clean up event listeners, timers, observers, and media-player instances when a component is destroyed or replaced.
 
@@ -381,13 +411,17 @@ A future project is ready only after these checks pass:
 
 ### Theme
 
-- Dark/light mode and palettes are applied to every surface and state.
+- The site's own skin catalog and palettes are applied consistently to every surface and state; do not assume every site shares the main-site catalog.
 
-- Skin switching does not break layout or semantics.
+- Skin switching does not break layout or semantics; project-specific skins may have distinct visual identities.
 
 - Saved preferences survive reload and invalid values fall back safely.
 
-- Reduced motion and effect preferences work across all skins.
+- Focus, contrast, reduced motion, skeleton/loading, empty, error, disabled, expanded, and selected states are required.
+
+- Tooltips, menus, dropdowns, and sliders work with keyboard and touch and match the active skin/palette.
+
+- Side-by-side layouts collapse or adapt cleanly at narrow widths.
 
 ### Dependencies
 

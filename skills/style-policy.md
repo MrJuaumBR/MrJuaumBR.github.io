@@ -1,10 +1,10 @@
 # Style Policy
 
-> Canonical visual policy for colors, required themes and palettes, and the shared design language of the MrJuaumBR ecosystem.
+> Canonical visual policy for shared design foundations, project-specific skins, palettes, and interaction styling across the MrJuaumBR ecosystem.
 
 ## 1. Policy purpose
 
-All related websites, tools, project pages, dashboards, and future web applications should feel like members of one ecosystem. They may represent different games, products, experiments, or fictional worlds, but they must share a recognizable design foundation.
+Related websites, tools, project pages, dashboards, and future web applications share an implementation and usability foundation, not a mandatory identical visual skin. The main website owns the standard skin catalog below. Other ecosystem sites may have distinct, purpose-built skins and art directions; do not force every site's skin list, artwork, or decorative background to match the main website. Keep the shared semantic color roles, accessible interaction states, responsive behavior, and project identity coherent.
 
 This document defines the **visual decisions that should remain consistent**. The companion `theme-pallete.md` document defines the implementation mechanics for applying those decisions with CSS classes, tokens, JavaScript state, and persistence. The companion `qol-rules.md` document defines responsive, accessibility, and quality requirements.
 
@@ -20,7 +20,7 @@ When documents conflict, use this priority order:
 
 1. local component experimentation.
 
-A creative skin may be unusual. It may not make the interface unreadable, unusable, or disconnected from the ecosystem.
+A creative skin may be unusual or unique to one site. It may not make the interface unreadable, unusable, or violate the shared accessibility and component contracts.
 
 ## 2. Required visual layers
 
@@ -43,24 +43,11 @@ Do not treat “theme” as a synonym for “dark mode.” In this ecosystem:
 
 - **effects** mean optional motion or decoration.
 
-The minimum supported combination is:
+The minimum supported combination is the site's own default skin in dark mode with its default palette. On the main website, the catalog below supports both modes and palette slots A–D. A different ecosystem site may define its own skin catalog and palette names; preserve the token roles and accessible state behavior without copying the main website's art direction. Build enough token separation that adding a project-specific skin does not require rewriting component behavior.
 
-```
-Default skin + Dark mode + Default palette
-```
+## 3. Main website skin catalog
 
-The full required system is:
-
-```
-Every required skin × Dark mode × every required palette
-Every required skin × Light mode × every required palette
-```
-
-A project may initially expose only a subset in its user interface, but its design tokens should be capable of supporting the complete system without component rewrites.
-
-## 3. Mandatory skins/themes
-
-The ecosystem’s standard skin catalog is:
+The main website's standard skin catalog is:
 
 1. **Default / Ecosystem**
 
@@ -74,7 +61,11 @@ The ecosystem’s standard skin catalog is:
 
 1. **Windows XP / Classic Luna**
 
-These names are based on the current portfolio’s implemented skins. A future project may add a project-specific skin, but it should not remove the shared Default skin. New skins must be proposed as an extension of the system, not as a replacement for it.
+1. **One Piece Ocean**
+
+1. **Kaiju War**
+
+These names are based on the main website's visual experience. Preserve this catalog on the main website unless the owner changes it. Other ecosystem projects are not required to expose these skins: they may use unique skins, visual worlds, and defaults chosen for that site's purpose. Reuse semantic tokens and interaction contracts, not the main site's artwork or skin list. Keep `default` as the main-site fallback; a separate site may use its own clearly defined project-default skin.
 
 ### 3.1 Default / Ecosystem
 
@@ -214,9 +205,9 @@ Do not make the design dependent on hover, because TV and controller users may n
 
 Do not reproduce inaccessible tiny text or tiny controls from historical software. Preserve the visual memory while complying with modern accessibility and responsive rules.
 
-## 4. Required palettes
+## 4. Main-site palette contract
 
-Every standard skin must provide these four palette slots in both dark and light mode. Palette names and values may be skin-specific, but the semantic roles remain stable.
+Every main-site skin provides four palette slots in both dark and light mode. Palette names and values may be skin-specific, but the semantic roles remain stable. Other ecosystem sites may define their own named palettes; they should retain these semantic roles and provide dark/light variants when those modes are offered.
 
 | Slot | Default identity | General role |
 | --- | --- | --- |
@@ -438,9 +429,9 @@ Use the following rules:
 
 - disable or reduce effects for `prefers-reduced-motion: reduce`;
 
-- avoid using a different illustration style for every project unless the project’s skin explicitly requires it;
+- choose an illustration and background style that belongs to the individual site's skin; different ecosystem sites may intentionally have different art directions;
 
-- use ecosystem surfaces and typography around project-specific artwork so the page still belongs to the family;
+- use the site's own surfaces, typography, and semantic tokens around project-specific artwork so the page feels coherent within that site;
 
 - ensure screenshots and product imagery remain legible in both modes.
 
@@ -472,7 +463,7 @@ Every interactive component should define these states where applicable:
 
 State styling must be visible in all skins and palettes. Do not rely on a subtle one-pixel color difference. Use at least two cues when necessary: color plus border, icon, text, shape, position, or `aria` state.
 
-The current portfolio’s tabs, carousels, cards, modal, menu, theme dropdown, GitHub loading area, and generated game details all need to follow this policy.
+Tabs, carousels, cards, modals, menus, themed dropdowns/selects, sliders, skeleton loaders, and generated content all follow this policy. A component may use a project-specific visual style, but its states and token behavior remain legible and operable.
 
 ### Window-style overlays
 
@@ -510,35 +501,29 @@ The window must consume the same surface, border, text, primary, accent, shadow,
 
 Do not let decorative title-bar gradients or shadows reduce the title’s contrast. The window must remain understandable if blur, glow, animation, and gradients are disabled. The title bar is a component state surface, not an excuse to bypass the shared color policy.
 
-## 9. What must not vary between projects
+## 9. What must remain shared
 
-The following should remain ecosystem-wide unless accessibility requires an adjustment:
+The following implementation and usability contracts should remain consistent unless accessibility or a product requirement calls for a documented adjustment:
 
-- semantic theme/mode/palette naming;
+- separate skin, appearance mode, and palette concepts, with semantic color-role meanings;
 
-- core color-role meanings;
+- readable body typography and a clear hierarchy;
 
-- body text readability and type scale logic;
+- visible focus, keyboard/touch operation, and practical target sizes;
 
-- visible focus treatment;
+- responsive layouts without page-level horizontal overflow;
 
-- minimum touch target expectations;
+- a clearly defined, usable default skin for each site;
 
-- responsive container behavior;
+- loading, empty, error, disabled, and selected states;
 
-- default skin availability;
+- accessible labels for icons and controls;
 
-- dark/light mode availability;
-
-- palette slot structure A–D;
-
-- error, loading, and empty-state responsibility;
-
-- icon labeling rules;
-
-- reduced-motion behavior;
+- reduced-motion behavior and user control for substantial continuous effects;
 
 - dependency and external-library discipline.
+
+The main website retains its named skin catalog and A–D palette slots. Other sites may use different skin catalogs, art direction, palette names, and project defaults while preserving the shared semantic token contract.
 
 ## 10. What may vary by project
 
@@ -546,9 +531,9 @@ A project may vary:
 
 - content and information architecture;
 
-- the selected skin and default palette;
+- the skin catalog, selected skin, and default palette for that individual site;
 
-- artwork, logos, and project-specific brand colors;
+- artwork, logos, and project-specific brand colors and background animations;
 
 - component composition;
 
@@ -584,7 +569,9 @@ Before adding a skin to the ecosystem, confirm:
 
 - It can be added without changing application data or business logic.
 
-- It remains recognizable as part of the MrJuaumBR ecosystem.
+- On the main website, it fits the main-site catalog; on another site, it fits that site's own visual identity.
+
+- It uses shared semantic tokens and accessibility contracts without copying another site's artwork or skin catalog.
 
 ## 12. New component approval checklist
 
@@ -609,11 +596,14 @@ Before reusing a component across projects, confirm:
 - It does not introduce untracked external dependencies.
 
 - Its visual differences are implemented as variants, not copied CSS.
-## 11. Added ecosystem skins and floating appearance control
-The standard skin catalog extends with **Piece Ocean** (bright, clear-blue sky; slowly passing soft clouds; small flying seabirds; animated layered ocean waves; and restrained gold accents) and **Kaiju War** (high-contrast defense-force surfaces with vivid electric-blue as the default accent, Kafka-inspired blue energy rays, and Tesla-coil-like pulsing lightning). Use original CSS/SVG effects rather than unlicensed anime artwork or logos. Preserve shared component geometry, readable contrast, dark/light support and palette slots A–D. The skin/palette menu is launched by a round floating bottom-left control and should read as a polished, coherent part of the interface rather than a legacy header dropdown.
 
-Keep Piece Ocean's sky calm and waves continuously but gently animated. Keep Kaiju War's lightning bright and legible against its dark navy environment; blue is palette A and the default Kaiju accent. Decorative animation must not cover text, controls, or focus indicators, and must stop under `prefers-reduced-motion` or an explicit effects-off setting.
+## 13. Main-site skins and floating appearance control
 
+The main-site catalog includes **One Piece Ocean** (existing skin key `piece-ocean`; formerly called Piece Ocean) and **Kaiju War**. Use original or properly licensed artwork; do not reproduce protected anime logos or character art without permission. One Piece Ocean uses a clear sky, gently animated clouds, small seabirds, and a realistic-feeling layered ocean with slow wave drift and subtle changing highlights. Kaiju War uses a defense-force art direction with a vivid electric-blue default palette, Kafka-inspired energy rays, and Tesla-coil-like lightning. Both remain themed to the selected mode and active palette.
+
+For Kaiju War, `Kafka Electric Blue` is palette A and the default, not a hard-coded color that overrides the user's later palette choice. Derive lightning, rays, glow, and atmospheric background accents from the active palette's semantic tokens; adjust them for light/dark mode while maintaining contrast. For One Piece Ocean, keep the ocean and sky in harmony with the selected palette without sacrificing a recognizable ocean/sky foundation. Animate clouds, layered water, and restrained surface glints at a calm pace. Keep every effect behind content and controls, use `pointer-events: none`, and provide a static fallback when reduced motion or the effects-off preference is active.
+
+The main site's skin/palette menu is launched by its round floating bottom-left control and should read as a polished, coherent part of that site rather than a legacy header dropdown. This launcher and the visual catalog are not mandatory on every ecosystem microsite.
 
 ## Vertical navigation layout
 The shared `.ug-vertical-header` body class is the supported desktop sidebar layout: fixed, accessible navigation on the left with the page content offset, and a compact collapsible top navigation below 900px. A skin may enable it automatically (Discord does in the portfolio). Keep mobile navigation reachable through the menu toggle, account for fixed-header anchor scrolling, and do not let a sidebar obscure the shop or accessibility controls.

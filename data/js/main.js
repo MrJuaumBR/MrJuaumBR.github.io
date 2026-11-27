@@ -1,28 +1,59 @@
-// ===== MOBILE MENU =====
+// ===== RESPONSIVE, KEYBOARD-OPERABLE NAVIGATION =====
 const menuToggle = document.getElementById('menuToggle');
 const mainNav = document.getElementById('mainNav');
 if (menuToggle && mainNav) {
-  menuToggle.setAttribute('aria-controls', 'mainNav');
+  const navBreakpoint = window.matchMedia('(max-width: 768px)');
+  const verticalNavBreakpoint = window.matchMedia('(max-width: 900px)');
+  const isMobileNavigation = () => navBreakpoint.matches || (document.body.classList.contains('ug-vertical-header') && verticalNavBreakpoint.matches);
+  menuToggle.setAttribute('aria-controls', mainNav.id);
   menuToggle.setAttribute('aria-expanded', 'false');
-  menuToggle.addEventListener('click', () => {
-    const expanded = !mainNav.classList.contains('active');
-    mainNav.classList.toggle('active', expanded);
-    menuToggle.setAttribute('aria-expanded', String(expanded));
+
+  const setNavigationOpen = (open, returnFocus = false) => {
+    menuToggle.setAttribute('aria-expanded', String(open));
+    mainNav.classList.toggle('active', open);
+    if (isMobileNavigation()) {
+      mainNav.hidden = !open;
+      mainNav.inert = !open;
+      if (open) mainNav.removeAttribute('aria-hidden');
+      else mainNav.setAttribute('aria-hidden', 'true');
+    } else {
+      mainNav.hidden = false;
+      mainNav.inert = false;
+      mainNav.removeAttribute('aria-hidden');
+    }
     const icon = menuToggle.querySelector('i');
     if (icon) {
-      icon.classList.toggle('fa-bars', !expanded);
-      icon.classList.toggle('fa-times', expanded);
+      icon.classList.toggle('fa-bars', !open);
+      icon.classList.toggle('fa-times', open);
+    }
+    if (returnFocus) menuToggle.focus();
+  };
+
+  const syncNavigationViewport = () => {
+    const isMobile = isMobileNavigation();
+    if (!isMobile) setNavigationOpen(false);
+    else setNavigationOpen(menuToggle.getAttribute('aria-expanded') === 'true');
+  };
+
+  menuToggle.addEventListener('click', () => {
+    setNavigationOpen(menuToggle.getAttribute('aria-expanded') !== 'true');
+  });
+  mainNav.addEventListener('click', (event) => {
+    if (event.target.closest('a[href]') && isMobileNavigation()) setNavigationOpen(false);
+  });
+  document.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape' && isMobileNavigation() && menuToggle.getAttribute('aria-expanded') === 'true') {
+      setNavigationOpen(false, true);
     }
   });
-}
-
-// ===== SCROLL TO TOP BUTTON =====
-const scrollTopBtn = document.getElementById('scrollTop');
-if (scrollTopBtn) {
-  window.addEventListener('scroll', () => {
-    if (window.scrollY > 300) scrollTopBtn.classList.add('show');
-    else scrollTopBtn.classList.remove('show');
-  }, { passive: true });
+  navBreakpoint.addEventListener?.('change', syncNavigationViewport);
+  verticalNavBreakpoint.addEventListener?.('change', syncNavigationViewport);
+  document.addEventListener('themechange', (event) => {
+    const skin = event.detail?.skin;
+    if (typeof skin === 'string') document.body.classList.toggle('ug-vertical-header', skin === 'discord');
+    syncNavigationViewport();
+  });
+  syncNavigationViewport();
 }
 
 // ===== TABS =====
@@ -68,25 +99,13 @@ document.querySelectorAll('a[href^="#"]').forEach(anchor => {
       targetElement.classList.remove('section-highlight');
       void targetElement.offsetWidth;
       targetElement.classList.add('section-highlight');
-      targetElement.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      targetElement.scrollIntoView({ behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' });
     }
   });
 });
 
-// ===== THEME DROPDOWN =====
-const dropdownToggle = document.getElementById('themeDropdownToggle');
+// Hidden legacy palette controls are retained only as a preference-migration bridge.
 const dropdownMenu = document.getElementById('themeDropdownMenu');
-if (dropdownToggle && dropdownMenu) {
-  dropdownToggle.addEventListener('click', (e) => {
-    e.stopPropagation();
-    dropdownMenu.classList.toggle('show');
-  });
-  document.addEventListener('click', (e) => {
-    if (!dropdownToggle.contains(e.target) && !dropdownMenu.contains(e.target)) {
-      dropdownMenu.classList.remove('show');
-    }
-  });
-}
 
 // ===== SITE SKINS =====
 const skinSelect = document.getElementById('skinSelect');
@@ -95,10 +114,15 @@ function applySkin(skin, persist = true) {
   const selected = ['default', 'cyberpunk', 'discord', 'solo-leveling', 'xbox-360', 'windows-xp', 'piece-ocean', 'kaiju-war'].includes(skin) ? skin : 'default';
   document.body.classList.remove(...skinClasses);
   document.body.classList.add(`skin-${selected}`);
+  document.body.classList.toggle('ug-vertical-header', selected === 'discord');
   if (skinSelect) skinSelect.value = selected;
   if (persist) localStorage.setItem('siteSkin', selected);
 }
 applySkin(localStorage.getItem('siteSkin') || 'default', false);
+document.addEventListener('themechange', (event) => {
+  const activeSkin = event.detail?.skin || document.body.className.match(/(?:^|\s)skin-([a-z0-9-]+)/)?.[1];
+  document.body.classList.toggle('ug-vertical-header', activeSkin === 'discord');
+});
 if (skinSelect) skinSelect.addEventListener('change', () => {
   applySkin(skinSelect.value);
 });
@@ -349,11 +373,11 @@ function renderCartModal(page = 1) {
   
   if (totalPages > 1) {
     html += `<div class="pagination">`;
-    html += `<button class="page-prev" ${page === 1 ? 'disabled' : ''}>◀ Prev</button>`;
+    html += `<button type="button" class="page-prev" ${page === 1 ? 'disabled' : ''}>◀ Prev</button>`;
     for (let i = 1; i <= totalPages; i++) {
-      html += `<button class="page-num ${i === page ? 'active' : ''}" data-page="${i}">${i}</button>`;
+      html += `<button type="button" class="page-num ${i === page ? 'active' : ''}" data-page="${i}">${i}</button>`;
     }
-    html += `<button class="page-next" ${page === totalPages ? 'disabled' : ''}>Next ▶</button>`;
+    html += `<button type="button" class="page-next" ${page === totalPages ? 'disabled' : ''}>Next ▶</button>`;
     html += `</div>`;
   }
   
@@ -575,128 +599,6 @@ if (carouselContainer) {
   if (nextBtn) nextBtn.addEventListener('click', () => { slideIndex++; showSlide(slideIndex); });
   dots.forEach((dot, idx) => dot.addEventListener('click', () => { slideIndex = idx; showSlide(slideIndex); }));
   if (slides.length) showSlide(0);
-}
-
-// ===== GITHUB INTEGRATION =====
-const GITHUB_USER = 'MrJuaumBR';
-
-const profileContainer = document.getElementById('github-profile');
-const reposContainer = document.getElementById('github-repos');
-const loadingEl = document.getElementById('github-loading');
-const perPageSelect = document.getElementById('perPageSelect');
-const prevBtn = document.getElementById('prevPage');
-const nextBtn = document.getElementById('nextPage');
-const pageInfo = document.getElementById('pageInfo');
-
-let allRepos = [];
-let currentProjectPage = 1;
-let perPage = parseInt(perPageSelect?.value || 10);
-
-function getLanguageColor(lang) {
-    const colors = {
-        JavaScript: '#f1e05a',
-        Python: '#3572A5',
-        HTML: '#e34c26',
-        CSS: '#563d7c',
-        Luau: '#00a2ff',
-        Lua: '#000080',
-    };
-    return colors[lang] || '#cccccc';
-}
-
-function renderRepos() {
-    if (!allRepos.length) {
-        reposContainer.innerHTML = '<p>No public repositories found.</p>';
-        return;
-    }
-    const useLargeCards = perPage <= 10;
-    reposContainer.classList.toggle('large-cards', useLargeCards);
-    const start = (currentProjectPage - 1) * perPage;
-    const end = start + perPage;
-    const pageRepos = allRepos.slice(start, end);
-    if (pageRepos.length === 0 && currentProjectPage > 1) {
-        const totalPages = Math.ceil(allRepos.length / perPage);
-        currentProjectPage = totalPages;
-        renderRepos();
-        return;
-    }
-    reposContainer.innerHTML = pageRepos.map((repo, index) => {
-        const delay = index * 0.05;
-        return `
-            <div class="repo-card" style="animation-delay: ${delay}s;">
-                <h4><a href="${repo.html_url}" target="_blank">${repo.name}</a></h4>
-                <p>${repo.description || 'No description'}</p>
-                <div class="repo-stats">
-                    ${repo.language ? `<span><i class="fas fa-circle" style="color:${getLanguageColor(repo.language)}"></i> ${repo.language}</span>` : ''}
-                    <span><i class="fas fa-star"></i> ${repo.stargazers_count}</span>
-                    <span><i class="fas fa-code-fork"></i> ${repo.forks_count}</span>
-                    <span><i class="fas fa-calendar-alt"></i> ${new Date(repo.updated_at).toLocaleDateString(document.documentElement.lang || undefined)}</span>
-                </div>
-            </div>
-        `;
-    }).join('');
-    updatePagination();
-
-}
-
-function updatePagination() {
-    const totalPages = Math.ceil(allRepos.length / perPage) || 1;
-    pageInfo.textContent = `${currentProjectPage} / ${totalPages}`;
-    prevBtn.disabled = currentProjectPage === 1;
-    nextBtn.disabled = currentProjectPage === totalPages;
-}
-
-function goToPage(page) {
-    const totalPages = Math.ceil(allRepos.length / perPage) || 1;
-    if (page < 1 || page > totalPages) return;
-    currentProjectPage = page;
-    renderRepos();
-}
-
-function setPerPage(value) {
-    perPage = parseInt(value);
-    currentProjectPage = 1;
-    renderRepos();
-}
-
-if (profileContainer && reposContainer) {
-    Promise.all([
-        fetch(`https://api.github.com/users/${GITHUB_USER}`),
-        fetch(`https://api.github.com/users/${GITHUB_USER}/repos?sort=updated&per_page=100`)
-    ])
-    .then(responses => Promise.all(responses.map(r => r.json())))
-    .then(([profile, repos]) => {
-        if (loadingEl) loadingEl.style.display = 'none';
-        allRepos = repos;
-        profileContainer.innerHTML = `
-            <img class="github-avatar" src="${profile.avatar_url}" alt="${profile.login}">
-            <div class="github-info">
-                <h3>${profile.name || profile.login}</h3>
-                <p>${profile.bio || ''}</p>
-                <p>
-                    <i class="fas fa-users"></i> ${profile.followers} followers ·
-                    <i class="fas fa-user-plus"></i> ${profile.following} following ·
-                    <i class="fas fa-code"></i> ${profile.public_repos} repos
-                </p>
-                <a href="${profile.html_url}" target="_blank" class="btn-outline" style="margin:0;">View profile →</a>
-            </div>
-        `;
-        const faviconLink = document.querySelector("link[rel='icon']");
-        if (faviconLink) faviconLink.href = profile.avatar_url;
-        const appleIcon = document.querySelector("link[rel='apple-touch-icon']");
-        if (appleIcon) {appleIcon.href = profile.avatar_url;}
-        renderRepos();
-        perPageSelect.addEventListener('change', (e) => { setPerPage(e.target.value); });
-        prevBtn.addEventListener('click', () => { if (currentProjectPage > 1) goToPage(currentProjectPage - 1); });
-        nextBtn.addEventListener('click', () => {
-            const totalPages = Math.ceil(allRepos.length / perPage);
-            if (currentProjectPage < totalPages) goToPage(currentProjectPage + 1);
-        });
-    })
-    .catch(err => {
-        if (loadingEl) loadingEl.textContent = 'Failed to load projects. Please try again later.';
-        console.error('GitHub API error:', err);
-    });
 }
 
 // ===== RENDER GAMES =====

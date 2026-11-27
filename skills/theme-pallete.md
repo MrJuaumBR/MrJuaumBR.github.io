@@ -1,14 +1,14 @@
 # Theme and Palette System
 
-> Reusable visual-system specification for the MrJuaumBR ecosystem and future web projects.The filename intentionally preserves the project’s existing spelling, `theme-pallete.md`. In prose, use **palette**.
+> Reusable visual-system specification for the MrJuaumBR ecosystem and future web projects. The filename intentionally preserves the project's existing spelling, `theme-pallete.md`. In prose, use **palette**.
 
 ## 1. Purpose and non-negotiable outcome
 
-Build one visual system that can be reused by the portfolio, project microsites, tools, dashboards, games, and future related sites without each project developing an unrelated color language. A visitor should be able to recognize that the projects belong to the same ecosystem even when a project changes its skin, layout, content, or interaction model.
+Use one implementation contract for the portfolio, project microsites, tools, dashboards, games, and future related sites, while allowing each site to develop its own skin catalog and visual world. The main website owns its catalog of skins; a microsite may have a completely different skin, artwork, and default treatment. Share semantic token roles, interaction conventions, accessibility, and responsive behavior—not necessarily the same skins, palettes, or backgrounds.
 
 Every interface must support:
 
-- a **skin**: the visual identity or product world, such as Default, Cyberpunk, Discord, Solo Leveling, Xbox 360, or Windows XP;
+- a **skin**: the visual identity or product world; use the main website's catalog only on that site, and let other sites define skins suited to their own product;
 
 - an **appearance mode**: dark or light;
 
@@ -42,7 +42,7 @@ The minimum valid state is:
 
 Use allowlists for `skin`, `mode`, and `palette`. If persisted data is missing, malformed, or points to an unknown option, fall back to the default state rather than trusting arbitrary class names or CSS values. Never place unsanitized user-controlled values into a class name, selector, CSS property name, or HTML fragment.
 
-The current site already demonstrates the intended separation:
+The main website already demonstrates the intended separation:
 
 - `skin-*` classes select a visual world;
 
@@ -54,7 +54,7 @@ The current site already demonstrates the intended separation:
 
 - each skin can remember its own mode and palette selection.
 
-Future projects should preserve this behavior while consolidating the state into one small theme controller where practical.
+Future projects should preserve this separation with a project-specific skin allowlist and a namespaced storage key, so settings do not accidentally overwrite another site's preferences. Consolidate state into one small theme controller where practical.
 
 ## 3. Naming contract
 
@@ -206,6 +206,8 @@ Apply the active skin, mode, and palette to one stable root, normally `<body>` o
 
 ```
 const VALID = {
+  // Main-site catalog only. Each other site supplies its own validated allowlist.
+  // Main-site catalog only. Each other site supplies its own validated allowlist.
   skins: ['default', 'cyberpunk', 'discord', 'solo-leveling', 'xbox-360', 'windows-xp', 'piece-ocean', 'kaiju-war'],
   modes: ['dark', 'light'],
   palettes: ['a', 'b', 'c', 'd']
@@ -251,7 +253,9 @@ A skin may modify:
 
 - layout density when the content remains usable;
 
-- component-specific visual styling.
+- component-specific visual styling;
+
+- site-specific background art and motion, provided they use that skin's palette/mode tokens.
 
 A skin must not:
 
@@ -312,7 +316,7 @@ The theme control should expose:
 
 Every button needs `type="button"` when it is not a form submit. Use a real `<select>` for a compact skin list when appropriate. Make the active choice programmatically identifiable with `aria-pressed`, `aria-current`, or an equivalent state. Close popovers on outside click and Escape, return focus to the trigger when closing, and ensure the panel is reachable by keyboard.
 
-Store separate preferences per skin when that is the intended experience. Switching from Default to Cyberpunk should restore the user’s last Cyberpunk mode and palette rather than silently applying Default’s selection.
+Store separate preferences per skin when that is the intended experience. On the main site, switching from Default to Cyberpunk may restore the user's last Cyberpunk mode and palette rather than silently applying Default's selection. Keep storage namespaced per site; a unique microsite skin should not leak into the main site's state.
 
 ## 8.1 Themed window components
 
@@ -344,7 +348,7 @@ Keep window geometry and theme state separate. Changing a skin or palette should
 
 ## 9. Motion and effect preferences
 
-Particles, animated gradients, seasonal effects, animated borders, hover transforms, and carousel movement are decoration. They must never be the only way to understand state.
+Particles, animated gradients, seasonal effects, animated borders, themed ocean/cloud/lightning backgrounds, hover transforms, and carousel movement are decoration. They must never be the only way to understand state. Each site's background effects follow that site's active skin, mode, and palette tokens rather than a fixed color that ignores user selection.
 
 Honor:
 
@@ -382,17 +386,19 @@ Before considering the visual system complete:
 - Verify no skin introduces horizontal page overflow.
 
 - Verify a new skin can be added by defining tokens and scoped overrides without rewriting application logic.
-## 10. Shared universal-global assets and added skin catalog
-Load `/universal-global.css` after project component styles and `/universal-global.js` after the page DOM and existing project scripts. These are the copy-forward skeleton for future ecosystem sites. The floating round appearance launcher is fixed at bottom-left and opens controls for skin, dark/light mode, palette, language, and scroll motion scale (30%, 100%, 170%). Persist validated values and keep the control reachable on touch and keyboard.
+## 10. Shared universal assets and site-specific skin catalogs
 
-The standard skin catalog additionally includes **Piece Ocean** (`skin-piece-ocean`, a clear blue sky, calm passing clouds and birds, animated layered waves, and restrained gold) and **Kaiju War** (`skin-kaiju-war`, high-contrast navy surfaces with vivid Kafka-inspired electric blue as its default accent and animated Tesla-coil-style lightning). Both retain the Default skin, dark/light modes, and palette slots A–D.
+Load `/universal-global.css` after project component styles and `/universal-global.js` after the page DOM and existing project scripts when those shared assets are part of the project. They provide the main site's appearance launcher and shared controls; a microsite may adapt or omit site-specific presentation controls when its information architecture requires a different experience. Keep every control keyboard- and touch-reachable.
+
+The main website catalog includes **One Piece Ocean** (`skin-piece-ocean`, legacy display name Piece Ocean; clear sky, slowly moving clouds and seabirds, and animated layered ocean waves) and **Kaiju War** (`skin-kaiju-war`, defense-force surfaces and animated electric energy). These are main-site skins, not a mandatory catalog for every ecosystem site. Other sites may use wholly different skins. Preserve dark/light modes and semantic palette roles where offered. Kaiju War's electric blue is its default palette only; every effect must harmonize with the active palette and mode.
 
 The global layer also provides `window.MrJuaumUI.notify(message, {type, duration, progress})` with success/danger/warn/info variants, dismiss control, timed progress and motion-aware entrance, plus `window.MrJuaumUI.openWindow({title, content, width})` with minimize, maximize and close controls. Treat window content as trusted application markup only; sanitize untrusted content. Keep z-indexes, safe-area insets, and mobile geometry centralized.
 
 The `universal-global.js` language setting persists `en` or `pt-BR` and sets `<html lang>`; each project should supply translated copy through `data-i18n` or its own locale dictionary. Do not imply static strings are translated merely because the document language changed.
 
 
-### 10.1 Concrete Piece Ocean palette names and behavior
-`Piece Ocean` ships these four named accent presets in both modes: `Monkeyd`, `Namorange`, `Gomu (Purple)`, and `FrankCoke`. `Kaiju War` supplies `Kafka Electric Blue` (palette A and default), `Tesla Arc Cyan`, `Kaiju Flare`, and `Reactor Gold`. Every preset needs a visible swatch, selected state, semantic primary/strong/accent token values in dark and light modes, and persistence per skin. The appearance window must use the same palette definitions and state controller as the rest of the project, never a second class-only palette implementation.
+### 10.1 Main-site palettes and animated backgrounds
 
-Implement Piece Ocean waves with subtle looping drift; clouds should pass slowly and birds should cross the open sky without competing with content. Implement Kaiju War rays as vivid, irregular blue electrical flashes with a brighter cyan-white core and blue glow against navy surfaces. Scope every effect to its skin, keep effects behind interactive content, and disable their animation under `prefers-reduced-motion`; retain a static effect silhouette when motion is disabled.
+On the main site, One Piece Ocean retains the existing palette names `Monkeyd`, `Namorange`, `Gomu (Purple)`, and `FrankCoke`; Kaiju War retains `Kafka Electric Blue` (slot A and default), `Tesla Arc Cyan`, `Kaiju Flare`, and `Reactor Gold`. Give each palette a visible swatch, selected state, semantic primary/strong/accent values for each supported mode, and per-skin persistence. Other sites may define their own palette names and skin settings.
+
+Animate One Piece Ocean with slow, layered wave motion, subtle changing reflections, gently moving clouds, and distant seabirds; the overall result should evoke a living ocean and sky without distracting from reading. Animate Kaiju War's irregular electrical rays and lightning using the active palette tokens, with brightness and glow adjusted for the active mode. Keep effects behind interactive content, disable motion under `prefers-reduced-motion` or the site's effects-off control, and retain an intentional static background when motion is disabled. Do not hard-code electric blue outside Kaiju War's default palette values.

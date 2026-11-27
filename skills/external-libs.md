@@ -1,6 +1,6 @@
 # External Libraries
 
-> Dependency policy for the MrJuaumBR ecosystem and future web projects.
+> Dependency policy for the MrJuaumBR ecosystem and future web projects, including optional reusable UI inspirations.
 
 ## 1. Default policy
 
@@ -167,6 +167,8 @@ Do not add a new font for every skin. A skin may select from the ecosystem’s a
 
 Do not add another UI framework alongside Bootstrap for the same page-level responsibility. In particular, do not combine Bootstrap, Tailwind, Material UI, and a second component framework merely to obtain a few controls. Conflicting resets, breakpoints, z-index values, and theme variables make the ecosystem inconsistent.
 
+React Bits is an optional source of component ideas and implementation references, not an approved reason to add React or a second design system to a project. Do not assume a linked demo is a drop-in, dependency-free component. Before adopting code, inspect its current package requirements, license, accessibility, maintenance, and compatibility with the project's framework; then adapt the markup and styles to the active skin and semantic tokens. Prefer a focused component over importing a broad library. If the project is not React-based, translate the interaction pattern to the existing stack instead of introducing React solely for decoration.
+
 A specialized library may be added for a real need such as:
 
 - charting with complex interaction;
@@ -184,6 +186,31 @@ A specialized library may be added for a real need such as:
 - advanced media playback or editing.
 
 Before adding one, record: the problem, why HTML/CSS/native JavaScript is insufficient, expected bundle cost, accessibility status, license, maintenance activity, loading strategy, fallback, and removal plan.
+
+### 3.4 Preferred component references
+
+Use these links as inspiration for reusable patterns. They are optional and should be adapted to the individual site's skin, palette, framework, and accessibility contract.
+
+**Transitions.dev interaction patterns:**
+
+- [Skeleton Loader and Reveal](https://transitions.dev/detail.html?t=skeleton-loader-and-reveal) — content-shaped loading placeholders and arrival transitions.
+- [Tooltip Open and Close](https://transitions.dev/detail.html?t=tooltip-open-close) — themed, predictable tooltip visibility.
+- [Magnetic Slider](https://transitions.dev/detail.html?t=magnetic-slider) — clearer slider targets and snapping feedback.
+- [Menu Dropdown](https://transitions.dev/detail.html?t=menu-dropdown) — opening, closing, and selection states for menus.
+- [Page Side by Side](https://transitions.dev/detail.html?t=page-side-by-side) — paired/split layouts that use space effectively and adapt to narrow screens.
+
+**React Bits visual and control references:**
+
+- [Neon Logo](https://reactbits.dev/animations/neon-logo) — cyber-tech logo treatment; reserve for suitable branding and keep a readable static fallback.
+- [Gradient ASCII](https://reactbits.dev/backgrounds/gradient-ascii) — optional header or background texture; keep content contrast and performance in budget.
+- [Halftone Reveal](https://reactbits.dev/animations/halftone-reveal) — image entrance/reveal; reserve media space and support reduced motion.
+- [Branched Menu](https://reactbits.dev/micro/branched-menu) — hierarchical/nested menu presentation with accessible expansion.
+- [Comet Dial](https://reactbits.dev/micro/comet-dial) — alternate slider/dial appearance while preserving range semantics.
+- [Glide Select](https://reactbits.dev/micro/glide-select) — enhanced select appearance; preserve native form and keyboard behavior.
+- [Spring Check](https://reactbits.dev/micro/spring-check) — animated checkbox inspiration for tasks and to-do lists.
+- [Shape Waves](https://reactbits.dev/backgrounds/shape-waves) — optional layered wave background, themed through active tokens.
+
+These examples do not become mandatory dependencies. Build or adapt them only when they solve a real interaction or visual need. Honor reduced motion, keyboard and touch operation, semantic HTML, skin-specific palettes, and a non-animated fallback.
 
 ## 4. CDN, security, and reliability
 
@@ -264,4 +291,6 @@ Before shipping a page:
 
 - Confirm the network panel shows no unnecessary third-party requests.
 
-- Confirm the visual result is consistent across the ecosystem’s skins and palettes.
+- Confirm the visual result is consistent with the individual site's skin and palette; do not force every ecosystem site to use the same skin catalog.
+
+- Confirm optional React Bits-inspired controls remain accessible, themed, and usable if their animation or dependency fails.

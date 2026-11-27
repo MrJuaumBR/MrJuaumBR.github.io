@@ -173,7 +173,7 @@
           <option value="solo-leveling">Solo Leveling</option>
           <option value="xbox-360">Xbox 360</option>
           <option value="windows-xp">Windows XP</option>
-          <option value="piece-ocean">Piece Ocean</option>
+          <option value="piece-ocean">One Piece Ocean</option>
           <option value="kaiju-war">Kaiju War</option>
         </select>
       </label>
@@ -202,6 +202,7 @@
         <a href="#tree">File tree</a>
         <a href="#read-order">Recommended reading</a>
         <a href="#documents">Documents</a>
+        <a href="#component-preferences">Component references</a>
         <a href="#relationships">Relationships</a>
         <a href="#invariants">Global invariants</a>
       </nav>
@@ -230,7 +231,7 @@
       <section class="panel" id="read-order" data-section="recommended-reading">
         <h2>Recommended reading order</h2>
         <ol class="read-order">
-          <li><div><strong>Style Policy</strong><br>Read first for the ecosystem’s non-negotiable visual identity, required skins, palette slots, color roles, typography, shapes, and general design language.</div></li>
+          <li><div><strong>Style Policy</strong><br>Read first for shared design foundations and the main website's skin catalog; other ecosystem sites may define unique skins, art direction, and defaults.</div></li>
           <li><div><strong>Theme and Palette System</strong><br>Read next for implementation mechanics: state model, CSS token layers, class naming, persistence, skin overrides, themed windows, and motion handling.</div></li>
           <li><div><strong>QoL and Rules</strong><br>Read for device support, responsive layout, keyboard/touch/TV interaction, accessibility, data failure behavior, windowed overlays, performance, and quality gates.</div></li>
           <li><div><strong>External Libraries</strong><br>Read when choosing or loading Bootstrap 5, Font Awesome, jQuery, Plyr, fonts, or any additional dependency.</div></li>
@@ -243,22 +244,22 @@
         <div class="skill-grid">
           <article class="skill-card" data-skill-id="style-policy">
             <h3>Style Policy</h3>
-            <p>Defines the shared visual language. It specifies the standard skins, including Piece Ocean's clear sky, slow clouds, birds and animated waves, and Kaiju War's high-contrast electric-blue Tesla-coil lightning; palette slots A–D, semantic color roles, contrast, typography, spacing, surfaces, imagery and component states.</p>
+            <p>Defines shared design foundations and the main website's standard skins, including One Piece Ocean's living animated sky and sea and Kaiju War's active-palette-aware energy. Other ecosystem sites may use unique skins and art direction; semantic color roles, contrast, typography, and component states remain shared.</p>
             <a class="path" href="./style-policy.md">./style-policy.md</a>
           </article>
           <article class="skill-card" data-skill-id="theme-pallete">
             <h3>Theme and Palette System</h3>
-            <p>Defines how visual state is implemented as <code>skin × mode × palette</code>. It covers CSS tokens, palette definitions including Kaiju's default electric-blue slot, persistence, skin constraints, controls, reduced motion and reusable themed windows.</p>
+            <p>Defines how project-specific visual state is implemented as <code>skin × mode × palette</code>. It covers CSS tokens, the main-site palette catalog, per-site persistence, controls, palette-aware animated backgrounds, reduced motion, and reusable themed windows.</p>
             <a class="path" href="./theme-pallete.md">./theme-pallete.md</a>
           </article>
           <article class="skill-card" data-skill-id="qol-rules">
             <h3>QoL and Rules</h3>
-            <p>Defines the cross-device contract from 320px phones through TVs. It covers responsive layout, keyboard and touch accessibility, reduced-motion behavior for the animated ocean and lightning skins, performance, data loading, windowed overlays and quality gates.</p>
+            <p>Defines the cross-device contract from 320px phones through TVs, including responsive split layouts, skeleton loading, tooltips, sliders, menus, custom selects, keyboard/touch accessibility, background animation, performance, data loading, and quality gates.</p>
             <a class="path" href="./qol-rules.md">./qol-rules.md</a>
           </article>
           <article class="skill-card" data-skill-id="external-libs">
             <h3>External Libraries</h3>
-            <p>Defines the approved dependency baseline: Bootstrap 5, Font Awesome, and conditional jQuery. It also explains when Plyr, fonts, or other specialized libraries are justified, plus version pinning, CDN security, fallbacks, loading, and performance.</p>
+            <p>Defines the approved dependency baseline and optional component references, including the user's React Bits inspirations. It covers when to adapt those patterns without adding unnecessary frameworks, plus version pinning, CDN security, fallbacks, loading, and performance.</p>
             <a class="path" href="./external-libs.md">./external-libs.md</a>
           </article>
           <article class="skill-card" data-skill-id="skills-index">
@@ -267,6 +268,31 @@
             <a class="path" href="./skills.md">./skills.md</a>
           </article>
         </div>
+      </section>
+
+      <section class="panel" id="component-preferences" data-section="component-preferences">
+        <h2>Preferred component references</h2>
+        <p>Use these as optional design and interaction patterns. Adapt them to the site's own skin, palette, responsive behavior, and accessibility contract. They are not mandatory dependencies.</p>
+        <h3>Interaction patterns</h3>
+        <ul>
+          <li><a href="https://transitions.dev/detail.html?t=skeleton-loader-and-reveal">Skeleton Loader and Reveal</a> — keep pages and regions useful instead of blank while loading.</li>
+          <li><a href="https://transitions.dev/detail.html?t=tooltip-open-close">Tooltip Open and Close</a> — match the active skin/palette and work for focus and touch.</li>
+          <li><a href="https://transitions.dev/detail.html?t=magnetic-slider">Magnetic Slider</a> — clearer value adjustment with keyboard and non-drag input.</li>
+          <li><a href="https://transitions.dev/detail.html?t=menu-dropdown">Menu Dropdown</a> — themed, operable open/close and selection behavior.</li>
+          <li><a href="https://transitions.dev/detail.html?t=page-side-by-side">Page Side by Side</a> — efficient paired content that adapts on small screens.</li>
+        </ul>
+        <h3>React Bits inspirations</h3>
+        <ul>
+          <li><a href="https://reactbits.dev/animations/neon-logo">Neon Logo</a> — cyber-tech logo effects.</li>
+          <li><a href="https://reactbits.dev/backgrounds/gradient-ascii">Gradient ASCII</a> — header/background texture.</li>
+          <li><a href="https://reactbits.dev/animations/halftone-reveal">Halftone Reveal</a> — animated image reveal.</li>
+          <li><a href="https://reactbits.dev/micro/branched-menu">Branched Menu</a> — hierarchical menu.</li>
+          <li><a href="https://reactbits.dev/micro/comet-dial">Comet Dial</a> — alternate slider style.</li>
+          <li><a href="https://reactbits.dev/micro/glide-select">Glide Select</a> — enhanced select/dropdown.</li>
+          <li><a href="https://reactbits.dev/micro/spring-check">Spring Check</a> — task-list checkbox animation.</li>
+          <li><a href="https://reactbits.dev/backgrounds/shape-waves">Shape Waves</a> — optional wave background.</li>
+        </ul>
+        <p>Read <a href="./qol-rules.md">QoL and Rules</a> for interaction contracts and <a href="./external-libs.md">External Libraries</a> for dependency guidance.</p>
       </section>
 
       <section class="panel" id="relationships" data-section="relationships">
@@ -284,19 +310,20 @@
 
       <section class="panel" id="invariants" data-section="global-invariants">
         <h2>Global invariants</h2>
-        <p>Unless a higher-priority accessibility or platform constraint requires otherwise, every future project must preserve these facts:</p>
+        <p>Unless a higher-priority accessibility or platform constraint requires otherwise, every future project must preserve these shared implementation facts. Skin catalogs and art direction are site-specific:</p>
         <ul>
-          <li>The default ecosystem skin is always available.</li>
-          <li>Every standard skin supports dark and light appearance modes.</li>
-          <li>Every standard skin supports palette slots A, B, C, and D.</li>
-          <li>Visual state is represented as separate <code>skin</code>, <code>mode</code>, and <code>palette</code> values.</li>
+          <li>Each site has a clearly defined usable default skin; only the main website is required to expose its standard skin catalog.</li>
+          <li>Visual state separates skin, appearance mode, and palette, with semantic color-role tokens.</li>
+          <li>The main website supports its standard dark/light modes and palette slots A–D; other sites may use distinct skin and palette names.</li>
           <li>Components consume semantic tokens rather than scattered raw colors.</li>
-          <li>Piece Ocean uses a clear sky, slow clouds and flying birds over gently animated waves; Kaiju War uses vivid electric-blue lightning, with blue as its default palette.</li>
+          <li>The main site's One Piece Ocean background animates layered waves, clouds, and seabirds; Kaiju War energy follows the active palette and mode, with electric blue as its default only.</li>
           <li>The interface works on phones, tablets, notebooks, desktops, wide screens, and TVs.</li>
           <li>The <code>.ug-vertical-header</code> layout is a left sidebar on wide screens and a collapsible top nav below 900px; Discord enables it automatically.</li>
           <li>Keep Scroll-to-top available but hidden until 300px of scrolling; when shown, move the cart/shop button into its upper slot.</li>
           <li>Core interactions work with keyboard and touch; hover is enhancement only.</li>
-          <li>Focus, contrast, reduced motion, loading, empty, error, and disabled states are required.</li>
+          <li>Skeleton loading, themed tooltips, accessible sliders/dropdowns, and responsive side-by-side layouts are preferred patterns when appropriate.</li>
+          <li>React Bits examples are optional references, not mandatory dependencies; adapt them to the project's stack and accessibility needs.</li>
+          <li>Focus, contrast, reduced motion, skeleton/loading, empty, error, disabled, expanded, and selected states are required.</li>
           <li>Decorative skin animations stay behind content, do not block pointer input, and stop under <code>prefers-reduced-motion</code>.</li>
           <li>Window-style overlays keep their title, controls, scrolling body, viewport-safe geometry, and themed chrome.</li>
           <li>Bootstrap 5, Font Awesome, and jQuery are the approved baseline; other dependencies require justification.</li>
@@ -319,10 +346,13 @@
     {"path":"external-libs.md","role":"dependency-policy","required_for":["Bootstrap","Font Awesome","jQuery","Plyr","new libraries"]}
   ],
   "global_state_model": "skin × mode × palette",
-  "skin_effect_contract": {"piece-ocean":["gentle animated waves","slow passing clouds","flying birds","respect prefers-reduced-motion"],"kaiju-war":["electric-blue default palette A","vivid Tesla-coil-style lightning","respect prefers-reduced-motion"]},
-  "required_modes": ["dark", "light"],
-  "required_palette_slots": ["a", "b", "c", "d"],
-  "required_skins": ["default", "cyberpunk", "discord", "solo-leveling", "xbox-360", "windows-xp", "piece-ocean", "kaiju-war"],
+  "skin_effect_contract": {"piece-ocean":["gently animated layered ocean","slow passing clouds","flying birds","respect prefers-reduced-motion"],"kaiju-war":["palette-aware animated lightning and rays","electric-blue default palette A","respect prefers-reduced-motion"]},
+  "main_site_modes": ["dark", "light"],
+  "main_site_palette_slots": ["a", "b", "c", "d"],
+  "main_site_skins": ["default", "cyberpunk", "discord", "solo-leveling", "xbox-360", "windows-xp", "piece-ocean", "kaiju-war"],
+  "other_site_skin_catalogs": "project-specific",
+  "preferred_interaction_references": ["skeleton-loader-and-reveal", "tooltip-open-close", "magnetic-slider", "menu-dropdown", "page-side-by-side"],
+  "react_bits_references": ["neon-logo", "gradient-ascii", "halftone-reveal", "branched-menu", "comet-dial", "glide-select", "spring-check", "shape-waves"],
   "approved_baseline_libraries": ["Bootstrap 5", "Font Awesome", "jQuery"]
 }</code></pre>
       </section>
