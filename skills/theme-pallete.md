@@ -402,3 +402,86 @@ The `universal-global.js` language setting persists `en` or `pt-BR` and sets `<h
 On the main site, One Piece Ocean retains the existing palette names `Monkeyd`, `Namorange`, `Gomu (Purple)`, and `FrankCoke`; Kaiju War retains `Kafka Electric Blue` (slot A and default), `Tesla Arc Cyan`, `Kaiju Flare`, and `Reactor Gold`. Give each palette a visible swatch, selected state, semantic primary/strong/accent values for each supported mode, and per-skin persistence. Other sites may define their own palette names and skin settings.
 
 Animate One Piece Ocean with slow, layered wave motion, subtle changing reflections, gently moving clouds, and distant seabirds; the overall result should evoke a living ocean and sky without distracting from reading. Animate Kaiju War's irregular electrical rays and lightning using the active palette tokens, with brightness and glow adjusted for the active mode. Keep effects behind interactive content, disable motion under `prefers-reduced-motion` or the site's effects-off control, and retain an intentional static background when motion is disabled. Do not hard-code electric blue outside Kaiju War's default palette values.
+
+
+## 11. Main-site skin catalog
+
+The following sections are the canonical specifications for the two newer main-site skins. They belong to the main-site catalog only; future microsites may reuse the semantic contract without inheriting these visual identities.
+
+### 11.1 Comic Dither
+
+**Purpose.** Treat the interface as a risograph/comic poster printed with warm paper and two spot inks. Use ordered-dither dots, square corners, 2px ink borders, no component shadows, and a heavy grotesque display voice. The second ink may appear as pointer inking or a restrained hover mark, but color must never be the only state signal.
+
+**Layout and components.** The hero is a poster block with an oversized title, short statement, status stamp, and one clear primary action. Cards, data tables, toasts, command palettes, dropdowns, modals, and rich-text editor panels are rectangular printed surfaces. Tables scroll inside their own region when needed; the document itself never gains horizontal overflow. Buttons use hard ink borders and a clear pressed/selected treatment. Disabled controls lose emphasis and pointer interaction. Destructive actions retain a text label or icon and use the danger role rather than relying on red alone.
+
+**Surface treatment.** Use warm paper in light mode and a dark ink/paper interpretation in dark mode. Use a static CSS dither fallback whenever WebGL is unavailable. The optional WebGL layer renders one pixel per printed 3 CSS-pixel cell, quantizes time to 12 fps, uses the current semantic background/primary/accent tokens, and stays behind content with pointer events disabled. Palette changes may use an interruptible dithered wipe. `backgroundMotion` controls only the background layer; `animatedBorder` controls only border travel.
+
+**Interaction and accessibility.** Pointer inking is decorative and must not alter hit areas. Focus rings use `--color-focus`, remain visible without shadows, and have enough offset against both paper and ink. Reduced motion and the in-product background-motion switch stop the shader and CSS animation on the next frame while retaining a deliberate static frame. Keyboard users must reach the appearance launcher, skin selector, mode controls, palette buttons, tables, dropdowns, command palette, modal controls, and editor controls in logical order.
+
+#### Comic Dither palette matrix
+
+Each row defines semantic roles for one mode. `primary` is the main action/border ink, `strong` is hover/active/focus support, `accent` is the second spot ink, `bg` is the page field, `surface` is the printed panel, `text` is primary text, `muted` is secondary text, and `focus` is the visible focus indicator. Keep these values in the skin token layer; component rules consume only semantic variables.
+
+**Ultramarine — palette A**
+
+- Dark: primary `#6F82FF`, strong `#AAB5FF`, accent `#FF70B5`, bg `#151936`, surface `#20284A`, text `#EAE6DC`, muted `#C4C0B6`, border `#6F82FF`, focus `#FF70B5`.
+- Light: primary `#2A4BD7`, strong `#18339F`, accent `#FF4FA0`, bg `#EAE6DC`, surface `#F4F0E7`, text `#1D1D1B`, muted `#625F58`, border `#2A4BD7`, focus `#FF4FA0`.
+
+**Teal · Sunflower — palette B**
+
+- Dark: primary `#35BDB0`, strong `#7AE4D9`, accent `#FFC94D`, bg `#102928`, surface `#1A403D`, text `#EAE6DC`, muted `#C4C0B6`, border `#35BDB0`, focus `#FFC94D`.
+- Light: primary `#00766E`, strong `#00534E`, accent `#FFAE0D`, bg `#EAE6DC`, surface `#F4F0E7`, text `#1D1D1B`, muted `#625F58`, border `#00766E`, focus `#FFAE0D`.
+
+**Noir · Red — palette C**
+
+- Dark: primary `#F0EEE6`, strong `#FFFFFF`, accent `#FF6B5E`, bg `#1D1D1B`, surface `#30302D`, text `#F4F0E7`, muted `#C7C3B8`, border `#F0EEE6`, focus `#FF6B5E`.
+- Light: primary `#1D1D1B`, strong `#000000`, accent `#F2493D`, bg `#EAE6DC`, surface `#F4F0E7`, text `#1D1D1B`, muted `#625F58`, border `#1D1D1B`, focus `#F2493D`.
+
+**Moss · Lilac — palette D**
+
+- Dark: primary `#9AAA6D`, strong `#D0DD9B`, accent `#C58CFF`, bg `#1A2118`, surface `#293426`, text `#F4F0E7`, muted `#C4CDB7`, border `#9AAA6D`, focus `#C58CFF`.
+- Light: primary `#66734A`, strong `#4A5732`, accent `#B06CFF`, bg `#EAE6DC`, surface `#F4F0E7`, text `#1D1D1B`, muted `#625F58`, border `#66734A`, focus `#B06CFF`.
+
+### 11.2 Neo-Japan / Neo-Tokyo
+
+**Purpose.** Combine Japanese poster composition, cyber-shrine signage, high-contrast ink, dense decorative rules, sharp bevels, neon accents, and small glyph-like details. “Neo-Tokyo” is an alternate working name for the same implementation identity; use `skin-neo-japan` as the stable class and catalog key. The light mode swaps the ink base for paper without removing the geometry or neon language.
+
+**Reference direction.** The supplied Uiverse pattern reference is useful as a direction for a compact, repeating ornamental field: regular rhythm, layered marks, and a pattern that rewards close inspection without competing with content. Treat it as inspiration only. Do not copy its code, markup, artwork, or exact composition. In this skin, translate that idea into original shrine-grid lines, clipped corner brackets, rule bars, rays, and waveform traces driven by semantic tokens.
+
+**Layout and components.** The header uses a framed title bar with a lower rule and a narrow accent bar. Navigation is compact, uppercase, and poster-like. Cards and panels use angular clipped corners or sharp bevels, with `::before` rule bars and corner brackets kept decorative. Buttons and form fields use 2px borders, squared geometry, strong selected states, and a restrained bevel/glow shift on hover. Modals, data tables, toasts, command palettes, dropdowns, code blocks, and rich-text editors share the same surface, border, text, and focus tokens. Code blocks may add a small language label and scanline decoration, but syntax remains readable and selectable.
+
+**Background and motion.** Use an original low-contrast shrine grid, animated rays, or waveform field behind content. Gate it with `backgroundMotion`; gate animated border travel separately with `animatedBorder`. Both effects need static fallbacks and must stop under `prefers-reduced-motion`. Decorative pseudo-elements are `aria-hidden` when they carry no information. Never use a moving ray, glow, or glyph as the only indication of status.
+
+**Interaction and accessibility.** Hover can add a small bevel translation, accent rule, or restrained glow. Focus must be stronger than hover and use a double-line, bracket, or offset outline with `--color-focus`. Escape closes temporary layers; focus returns to the trigger. Disabled controls remain legible and visibly non-interactive. Destructive controls use the danger role plus text/icon affordances. Check WCAG AA contrast for text, controls, tables, modals, code, toasts, and focus states in all eight mode/palette combinations. Verify keyboard navigation and screen-reader naming for every interactive control.
+
+#### Neo-Japan / Neo-Tokyo palette matrix
+
+**Sakura Neon — palette A**
+
+- Dark: primary `#FF4FA0`, strong `#FF80B9`, accent `#FFB7D4`, bg `#0E0E10`, surface `#19151B`, text `#FFF4F8`, muted `#CDBAC4`, border `#FF4FA0`, focus `#FFB7D4`.
+- Light: primary `#D6337F`, strong `#A71E5F`, accent `#F08AB0`, bg `#F5EFE6`, surface `#FFF9F1`, text `#201820`, muted `#665762`, border `#D6337F`, focus `#A71E5F`.
+
+**Shrine Cyan — palette B**
+
+- Dark: primary `#22E6FF`, strong `#78F1FF`, accent `#8CFFFF`, bg `#081216`, surface `#10252C`, text `#F0FEFF`, muted `#B8D5D9`, border `#22E6FF`, focus `#8CFFFF`.
+- Light: primary `#0093A8`, strong `#006A79`, accent `#22B7C9`, bg `#F1F7F4`, surface `#FFFFFF`, text `#102126`, muted `#52676B`, border `#0093A8`, focus `#006A79`.
+
+**Torii Red — palette C**
+
+- Dark: primary `#FF3B2F`, strong `#FF746B`, accent `#FFB0A9`, bg `#120D0D`, surface `#281615`, text `#FFF5F1`, muted `#D4BDB8`, border `#FF3B2F`, focus `#FFB0A9`.
+- Light: primary `#C81E14`, strong `#94130D`, accent `#E65B4F`, bg `#F7F0E8`, surface `#FFFDFC`, text `#241412`, muted `#705C58`, border `#C81E14`, focus `#94130D`.
+
+**Gold Leaf — palette D**
+
+- Dark: primary `#E8B74B`, strong `#FFD979`, accent `#FFF0B5`, bg `#12100B`, surface `#292316`, text `#FFF8E4`, muted `#D6C9A6`, border `#E8B74B`, focus `#FFF0B5`.
+- Light: primary `#B8892B`, strong `#80601B`, accent `#D7A943`, bg `#F5F0E4`, surface `#FFFDF7`, text `#211C12`, muted `#6D624D`, border `#B8892B`, focus `#80601B`.
+
+## 12. Unified acceptance checklist for both skins
+
+A skin is complete only when all four palettes are selectable in dark and light modes, the active choice is exposed to assistive technology, and the current state survives reload without allowing arbitrary classes or values. Cards, forms, buttons, links, tables, toasts, dropdowns, command palette, modal windows, code blocks, and rich-text editor states must consume semantic tokens and remain usable without skin-specific JavaScript.
+
+Validate normal, hover, active, selected, disabled, destructive, loading, empty, error, and focus-visible states. Validate keyboard-only use, Escape behavior, focus return, screen-reader labels, WCAG AA contrast, `prefers-reduced-motion`, independent `animatedBorder`/`backgroundMotion` toggles, WebGL/CSS fallback behavior, and absence of horizontal overflow at narrow and intermediate widths. A new skin must be addable by declaring tokens and scoped visual rules without changing component logic.
+
+## 13. Reference
+
+The Neo-Japan ornamental-pattern direction was reviewed against the supplied Uiverse reference: [Pattern by solowzrd](https://uiverse.io/solowzrd/wet-lionfish-63). It is an inspiration reference, not a copied implementation.

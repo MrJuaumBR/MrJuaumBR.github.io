@@ -17,7 +17,9 @@
                 { key: "xbox-360", name: "Xbox 360 Dashboard" },
                 { key: "windows-xp", name: "Windows XP · Classic Luna" },
                 { key: "piece-ocean", name: "One Piece Ocean" },
-                { key: "kaiju-war", name: "Kaiju War" }
+                { key: "kaiju-war", name: "Kaiju War" },
+                { key: "comic-dither", name: "Comic Dither · Risograph" },
+                { key: "neo-japan", name: "Neo-Japan · Cyber Shrine" }
             ],
             defaultSkin: "default",
             defaultMode: "dark",
@@ -31,9 +33,9 @@
     <link href="https://fonts.googleapis.com/css2?family=Inter:opsz@14..32&family=Press+Start+2P&display=swap" rel="stylesheet" />
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css" />
     <link rel="stylesheet" href="https://cdn.plyr.io/3.7.8/plyr.css" />
-    <link rel="stylesheet" href="/data/css/style.css" />
-    <link rel="stylesheet" href="/data/css/site-components.css" />
-    <link rel="stylesheet" href="/universal-global.css" />
+    <link rel="stylesheet" href="data/css/style.css" />
+    <link rel="stylesheet" href="data/css/site-components.css" />
+    <link rel="stylesheet" href="universal-global.css" />
 </head>
 <body class="theme-dark accent-purple skin-default palette-a" data-site-id="mrjuaumbr-main">
     <div class="background"></div>
@@ -75,6 +77,8 @@
                             <option value="windows-xp">Windows XP · Classic Luna</option>
                             <option value="piece-ocean">Piece Ocean</option>
                             <option value="kaiju-war">Kaiju War</option>
+                            <option value="comic-dither">Comic Dither · Risograph</option>
+                            <option value="neo-japan">Neo-Japan · Cyber Shrine</option>
                         </select>
                     </div>
                     <div class="dropdown-section">
@@ -98,6 +102,7 @@
                 <ul>
                     <li><a href="#whoami">Who am I</a></li>
                     <li><a href="#whatiknow">What I know</a></li>
+                    <li><a href="#web-skills">Web skills</a></li>
                     <li><a href="#projects">Projects</a></li>
                     <li><a href="#github-projects">GitHub</a></li>
                     <li><a href="#contacts">Contact</a></li>
@@ -204,6 +209,20 @@
             </div>
         </section>
 
+
+
+        <section id="web-skills" class="card component-catalog">
+            <h2>Web skills &amp; components</h2>
+            <p>Reusable patterns for the websites and tools I build: local-first interfaces, accessible interactions, motion studies, and optional experimental skins.</p>
+            <div class="skills-cards component-skill-grid">
+                <div class="skill-card component-skill-card"><h3><i aria-hidden="true" class="fas fa-layer-group"></i> Core UI system</h3><p>Design tokens, semantic colors, typography, spacing, focus states, reduced motion, skeleton loading, toasts, command palettes, searchable dropdowns, and sortable data tables.</p><span class="component-priority">P0 · foundation</span></div>
+                <div class="skill-card component-skill-card"><h3><i aria-hidden="true" class="fas fa-pen-ruler"></i> Rich content</h3><p>Lightweight rich-text editing with predictable HTML, sanitized paste, keyboard shortcuts, source view, language-labelled code blocks, and copy actions.</p><span class="component-priority">P1 · product polish</span></div>
+                <div class="skill-card component-skill-card"><h3><i aria-hidden="true" class="fas fa-wand-magic-sparkles"></i> Motion studies</h3><p>Original reconstructions of Paper Widgets, Buttons Five Ways, Glass Widgets, and Flow Tab Bar using CSS, SVG, and time-driven rendering.</p><span class="component-priority">P1 · visual systems</span></div>
+                <div class="skill-card component-skill-card"><h3><i aria-hidden="true" class="fas fa-palette"></i> Experimental skins</h3><p>Dither/riso, Neo-Japan, holographic cards, integration beams, and GitHub star callouts are optional accents, never forced into the default experience.</p><span class="component-priority">P2 · optional</span></div>
+            </div>
+            <div class="component-catalog-footer"><a class="project-link" href="./skills/skills.html" target="_blank" rel="noopener noreferrer"><i aria-hidden="true" class="fas fa-book-open"></i> Open the full skills &amp; references hub <i aria-hidden="true" class="fas fa-arrow-up-right-from-square"></i></a><span class="component-reference-note">Based on the supplied prompt brief · accessible by default</span></div>
+        </section>
+
         <section id="projects" class="card">
             <h2>Projects</h2>
             <p>Here are some of my projects (some are still in development).</p>
@@ -220,20 +239,21 @@
                 <button type="button" class="tab-btn" data-tab="luna-games">LunaEngine Games</button>
                 <button type="button" class="tab-btn" data-tab="dungeon-generator">Dungeon Generator</button>
                 <button type="button" class="tab-btn" data-tab="rizzleveling">RizzLeveling</button>
+                <button type="button" class="tab-btn" data-tab="projectium"><i aria-hidden="true" class="fas fa-diagram-project"></i> Projectium</button>
             </div>
             <div class="tab-content project-panel active" id="tab-medieval">
                 <div class="project-panel-heading"><span class="project-kicker"><i aria-hidden="true" class="fas fa-gamepad"></i> ROBLOX PROJECT · RPG</span><h3>Medieval Life</h3></div>
                 <p class="project-lede">A Roblox RPG described as using simple mechanics. Its screenshot shows a moonlit settlement scene, player-status readouts and an on-screen level-progress display.</p>
                 <div class="project-facts"><div><strong>What the screenshot shows</strong><p>A nighttime world, a visible player panel, and a Level 76 progress bar. The Roblox page does not currently provide more public detail, so the description stays close to the original summary and supplied image.</p></div><div><strong>Platform</strong><p>Play it on Roblox. The tab’s preview is a screenshot from the project.</p></div></div>
                 <div class="project-chips"><span>Roblox</span><span>RPG</span><span>Player-status HUD</span></div>
-                <figure class="project-screenshot"><img src="/data/assets/projects/medievallife.png" alt="Medieval Life Roblox screenshot showing a moonlit scene and level display" loading="lazy"><figcaption>In-game screenshot · moonlit world and player level display</figcaption></figure>
+                <figure class="project-screenshot"><img src="data/assets/projects/medievallife.png" alt="Medieval Life Roblox screenshot showing a moonlit scene and level display" loading="lazy"><figcaption>In-game screenshot · moonlit world and player level display</figcaption></figure>
                 <a class="project-link" href="https://www.roblox.com/games/14806242136/Medieval-Life" target="_blank" rel="noopener noreferrer"><i aria-hidden="true" class="fas fa-gamepad"></i> Play Medieval Life on Roblox <i aria-hidden="true" class="fas fa-arrow-up-right-from-square"></i></a>
             </div><div class="tab-content project-panel" id="tab-pixel">
                 <div class="project-panel-heading"><span class="project-kicker"><i aria-hidden="true" class="fas fa-dungeon"></i> GITHUB PROJECT · PYTHON RPG</span><h3>Pixel Dungeon 2</h3></div>
                 <p class="project-lede">A pixel-art RPG project made with Python and Pygame. The linked repository currently does not expose a readable README, so this summary uses the existing project description and the supplied in-game screenshot.</p>
                 <div class="project-facts"><div><strong>Project snapshot</strong><p>The included screenshot identifies version 1.0.3 and shows a main menu with Play, Options, Mods and Exit entries.</p></div><div><strong>Tech and build</strong><p>The existing portfolio identifies Python and Pygame as the project’s stack. An FPS counter is also visible in the screenshot.</p></div></div>
                 <div class="project-chips"><span>Python</span><span>Pygame</span><span>RPG</span><span>v1.0.3 screenshot</span></div>
-                <figure class="project-screenshot"><img src="/data/assets/projects/pixeldungeon2.png" alt="Pixel Dungeon 2 version 1.0.3 menu screenshot" loading="lazy"><figcaption>Version 1.0.3 · Play / Options / Mods / Exit</figcaption></figure>
+                <figure class="project-screenshot"><img src="data/assets/projects/pixeldungeon2.png" alt="Pixel Dungeon 2 version 1.0.3 menu screenshot" loading="lazy"><figcaption>Version 1.0.3 · Play / Options / Mods / Exit</figcaption></figure>
                 <a class="project-link" href="https://github.com/MrJuaumBR/PixelDungeon2" target="_blank" rel="noopener noreferrer"><i aria-hidden="true" class="fab fa-github"></i> Open Pixel Dungeon 2 on GitHub <i aria-hidden="true" class="fas fa-arrow-up-right-from-square"></i></a>
             </div><div class="tab-content project-panel" id="tab-jpydb">
                 <div class="project-panel-heading"><span class="project-kicker"><i aria-hidden="true" class="fas fa-database"></i> GITHUB PROJECT · PYTHON STORAGE</span><h3>JPyDB</h3></div>
@@ -250,7 +270,7 @@
                 <p class="project-lede">An in-development 2D roguelike shooter written in Python. The project README describes randomized level-up cards, each with different effects.</p>
                 <div class="project-facts"><div><strong>Level-up choices</strong><p>Randomized cards appear at level-ups, giving the run different effects and choices.</p></div><div><strong>Development snapshot</strong><p>The README marks the project as still in development and includes a command for listing the available cards: <code>python abyssaleclipse.py --cards</code>.</p></div></div>
                 <div class="project-chips"><span>Python</span><span>2D</span><span>Roguelike shooter</span><span>Randomized upgrade cards</span></div>
-                <figure class="project-screenshot"><img src="/data/assets/projects/abyssaleclipse.png" alt="Abyssal Eclipse project preview" loading="lazy"><figcaption>Abyssal Eclipse · project preview</figcaption></figure>
+                <figure class="project-screenshot"><img src="data/assets/projects/abyssaleclipse.png" alt="Abyssal Eclipse project preview" loading="lazy"><figcaption>Abyssal Eclipse · project preview</figcaption></figure>
                 <a class="project-link" href="https://github.com/MrJuaumBR/AbyssalEclipse" target="_blank" rel="noopener noreferrer"><i aria-hidden="true" class="fab fa-github"></i> Explore Abyssal Eclipse on GitHub <i aria-hidden="true" class="fas fa-arrow-up-right-from-square"></i></a>
             </div><div class="tab-content project-panel" id="tab-abyssal-3ds">
                 <div class="project-panel-heading"><span class="project-kicker"><i aria-hidden="true" class="fas fa-gamepad"></i> NINTENDO 3DS HOMEBREW · DARK FANTASY ROGUELITE</span><h3>Abyssal Eclipse 3DS</h3></div>
@@ -312,10 +332,10 @@
                 <div class="project-chips"><span>Python 3.11+</span><span>Pygame · NumPy</span><span>PyOpenGL · PyOpenAL</span></div>
                 <p class="project-repo-link"><a href="https://github.com/MrJuaumBR/LunaEngine" target="_blank" rel="noopener noreferrer"><i aria-hidden="true" class="fab fa-github"></i> LunaEngine source on GitHub</a></p>
                 <div class="carousel-container">
-                    <div class="carousel-slide active"><img src="/data/assets/projects/lunaengine1.png" alt="LunaEngine 1"></div>
-                    <div class="carousel-slide"><img src="/data/assets/projects/lunaengine2.png" alt="LunaEngine 2"></div>
+                    <div class="carousel-slide active"><img src="data/assets/projects/lunaengine1.png" alt="LunaEngine 1"></div>
+                    <div class="carousel-slide"><img src="data/assets/projects/lunaengine2.png" alt="LunaEngine 2"></div>
                     <div class="carousel-slide">
-                    <div class="video-wrapper"><div id="player3" data-plyr-provider="html5"><video controls width="100%"><source src="/data/assets/projects/lunaengine3.mp4" type="video/mp4"></video></div></div></div>
+                    <div class="video-wrapper"><div id="player3" data-plyr-provider="html5"><video controls width="100%"><source src="data/assets/projects/lunaengine3.mp4" type="video/mp4"></video></div></div></div>
                     <button type="button" class="carousel-prev" aria-label="Previous project image">&#10094;</button><button type="button" class="carousel-next" aria-label="Next project image">&#10095;</button>
                     <div class="carousel-dots"><span class="dot active"></span><span class="dot"></span><span class="dot"></span></div>
                 </div>
@@ -359,6 +379,13 @@
                 </div>
                 <div class="project-chips"><span>HTML · CSS · JavaScript</span><span>Canvas effects</span><span>Character HUD</span></div>
                 <a class="project-link" href="https://github.com/MrJuaumBR/RizzLeveling" target="_blank" rel="noopener noreferrer"><i aria-hidden="true" class="fab fa-github"></i> See RizzLeveling on GitHub <i aria-hidden="true" class="fas fa-arrow-up-right-from-square"></i></a>
+            </div>
+            <div class="tab-content project-panel projectium-panel" id="tab-projectium">
+                <div class="project-panel-heading"><span class="project-kicker"><i aria-hidden="true" class="fas fa-diagram-project"></i> GITHUB PROJECT · LOCAL-FIRST VISUAL PLANNING</span><h3>Projectium</h3></div>
+                <p class="project-lede">A local-first visual planning canvas for organizing tasks, notes, checklists, references, scripts, charts, groups, and connections. It runs as a static HTML/CSS/vanilla JavaScript ES-module app with no build step, account, server-side API, or cloud sync.</p>
+                <div class="project-facts"><div><strong>Plan visually</strong><p>Drag, resize, recolor, pin, group, filter, search, and connect workspace nodes. Dependency-aware layout and task states make the next step visible.</p></div><div><strong>Keep ownership local</strong><p>Workspaces stay in the browser or an optional linked file. Export JSON, HTML, Markdown, SVG, PNG, JPG, and editable PNG project metadata backups.</p></div><div><strong>Built for real work</strong><p>Tasks, Todo Lists, Notes, References, Scripts, Charts, Media, Contacts, Datetime, Shortcuts, Groups, and typed connections are supported.</p></div><div><strong>Works anywhere</strong><p>Projectium is hosted from a subpath on GitHub Pages and adapts to phones, tablets, notebooks, and desktop canvases.</p></div></div>
+                <div class="project-chips"><span>HTML · CSS · JavaScript</span><span>ES modules</span><span>Local-first</span><span>IndexedDB / OPFS</span><span>GitHub Pages</span><span>MIT</span></div>
+                <div class="project-link-row"><a class="project-link" href="https://mrjuaumbr.github.io/Projectium/" target="_blank" rel="noopener noreferrer"><i aria-hidden="true" class="fas fa-up-right-from-square"></i> Open Projectium</a><a class="project-link" href="https://github.com/MrJuaumBR/Projectium" target="_blank" rel="noopener noreferrer"><i aria-hidden="true" class="fab fa-github"></i> View source on GitHub</a></div>
             </div>
         </section>
         <section class="card">
@@ -449,9 +476,9 @@
                     <div class="setup-history-heading"><div><span class="repo-kicker"><i aria-hidden="true" class="fas fa-clock-rotate-left"></i> MY WORKSPACE</span><h3>Setup evolution</h3></div><p>From my 2023 setup to the desk I use today.</p></div>
                     <div class="setup-carousel" id="setupCarousel" aria-roledescription="carousel" aria-label="My PC setups through the years">
                         <button class="setup-carousel-arrow setup-carousel-prev" type="button" aria-label="Previous setup"><i aria-hidden="true" class="fas fa-chevron-left"></i></button>
-                        <figure class="setup-carousel-slide active" data-slide="0"><img src="/data/assets/1.png" alt="My computer and desk setup in 2023" loading="lazy"><figcaption><span>THE BEGINNING</span><strong>2023</strong></figcaption></figure>
-                        <figure class="setup-carousel-slide" data-slide="1" hidden><img src="/data/assets/2.png" alt="My computer and desk setup in 2024" loading="lazy"><figcaption><span>THE UPGRADE</span><strong>2024</strong></figcaption></figure>
-                        <figure class="setup-carousel-slide" data-slide="2" hidden><img src="/data/assets/3.png" alt="My computer and desk setup in 2026" loading="lazy"><figcaption><span>CURRENT DESK</span><strong>2026</strong></figcaption></figure>
+                        <figure class="setup-carousel-slide active" data-slide="0"><img src="data/assets/1.png" alt="My computer and desk setup in 2023" loading="lazy"><figcaption><span>THE BEGINNING</span><strong>2023</strong></figcaption></figure>
+                        <figure class="setup-carousel-slide" data-slide="1" hidden><img src="data/assets/2.png" alt="My computer and desk setup in 2024" loading="lazy"><figcaption><span>THE UPGRADE</span><strong>2024</strong></figcaption></figure>
+                        <figure class="setup-carousel-slide" data-slide="2" hidden><img src="data/assets/3.png" alt="My computer and desk setup in 2026" loading="lazy"><figcaption><span>CURRENT DESK</span><strong>2026</strong></figcaption></figure>
                         <button class="setup-carousel-arrow setup-carousel-next" type="button" aria-label="Next setup"><i aria-hidden="true" class="fas fa-chevron-right"></i></button>
                         <div class="setup-carousel-footer"><span id="setupSlideCount">01 / 03</span><div class="setup-carousel-dots" role="tablist" aria-label="Choose a setup photo"><button class="active" type="button" data-go="0" aria-label="Show 2023 setup" aria-current="true"></button><button type="button" data-go="1" aria-label="Show 2024 setup"></button><button type="button" data-go="2" aria-label="Show 2026 setup"></button></div><span>2023 — 2026</span></div>
                     </div>
@@ -510,11 +537,11 @@
         </footer>
     </main>
 
-    <script src="/data/js/promo.js"></script>
-    <script src="/data/js/interests.js"></script>
+    <script src="data/js/promo.js"></script>
+    <script src="data/js/interests.js"></script>
     <script src="https://cdn.plyr.io/3.7.8/plyr.js"></script>
-    <script src="/data/js/main.js"></script>
-    <script src="/data/js/github.js"></script>
-    <script src="/universal-global.js"></script>
+    <script src="data/js/main.js"></script>
+    <script src="data/js/github.js"></script>
+    <script src="universal-global.js"></script>
 </body>
 </html>

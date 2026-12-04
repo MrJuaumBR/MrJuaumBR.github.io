@@ -1,0 +1,19 @@
+set -euo pipefail
+
+# Always run from the repo root, regardless of where git invoked us
+cd "$(git rev-parse --show-toplevel)"
+
+# Pick a python that exists (python3 on Linux/macOS, python on Windows)
+PY=python3
+command -v python3 >/dev/null 2>&1 || PY=python
+
+# Regenerate the index
+if ! "$PY" scripts/generate_database_json.py; then
+    echo "❌ database/index.json generation failed — commit aborted." >&2
+    exit 1
+fi
+
+# Stage the regenerated index so it lands in THIS commit
+git add database/index.json
+
+exit 0

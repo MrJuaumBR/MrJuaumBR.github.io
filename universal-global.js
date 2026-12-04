@@ -6,7 +6,7 @@
 	// paletteDefinitions }. The main-site catalog is only inferred for legacy portfolio pages.
 	const MAIN_SITE_SKINS = [
 		"default", "cyberpunk", "discord", "solo-leveling", "xbox-360",
-		"windows-xp", "piece-ocean", "kaiju-war",
+		"windows-xp", "piece-ocean", "kaiju-war", "comic-dither", "neo-japan",
 	];
 	const themeAPI = (window.MrJuaumTheme = window.MrJuaumTheme || {});
 	const siteConfig = themeAPI.siteConfig || themeAPI.config || {};
@@ -141,6 +141,8 @@
 		"Solo Leveling · Shadow Monarch": "Solo Leveling · Monarca das Sombras",
 		"Xbox 360 Dashboard · Blades / NXE": "Painel Xbox 360 · Blades / NXE",
 		"Windows XP · Classic Luna": "Windows XP · Luna clássico",
+			"Comic Dither": "Comic Dither · Risograph",
+			"Neo Japan": "Neo-Japan · Cyber Shrine",
 		"Abyssal Eclipse · project preview":
 			"Abyssal Eclipse · prévia do projeto",
 		"Main Menu": "Menu principal",
@@ -162,6 +164,8 @@
 		"Xbox 360 Dashboard · Blades / NXE":
 			"Xbox 360 Dashboard · Blades / NXE",
 		"Windows XP · Classic Luna": "Windows XP · Luna clássico",
+			"Comic Dither": "Comic Dither · Risograph",
+			"Neo Japan": "Neo-Japan · Cyber Shrine",
 		"Piece Ocean": "Piece Ocean",
 		"Kaiju War": "Kaiju War",
 		"Color palettes": "Paletas de cores",
@@ -951,6 +955,18 @@
 			{ key: "c", name: "Kaiju Flare", swatch: "#d43b51" },
 			{ key: "d", name: "Reactor Gold", swatch: "#d58b09" },
 		],
+		"comic-dither": [
+			{ key: "a", name: "Ultramarine", swatch: "#2a4bd7" },
+			{ key: "b", name: "Teal · Sunflower", swatch: "#00766e" },
+			{ key: "c", name: "Noir · Red", swatch: "#f2493d" },
+			{ key: "d", name: "Moss · Lilac", swatch: "#66734a" },
+		],
+		"neo-japan": [
+			{ key: "a", name: "Sakura Neon", swatch: "#ff4fa0" },
+			{ key: "b", name: "Shrine Cyan", swatch: "#22e6ff" },
+			{ key: "c", name: "Torii Red", swatch: "#ff3b2f" },
+			{ key: "d", name: "Gold Leaf", swatch: "#e8b74b" },
+		],
 	};
 		themeAPI.paletteDefinitions = {
 			...(IS_MAIN_SITE ? MAIN_SITE_PALETTES : {}),
@@ -1036,6 +1052,49 @@
 		write("siteSkin", state.skin);
 		write("ug-palette", state.palette);
 	}
+	let comicDitherShader = null;
+	function shaderHex(value, fallback) {
+		const match = String(value || "").trim().match(/^#([0-9a-f]{6})$/i);
+		if (!match) return fallback;
+		return [0, 2, 4].map((offset) => parseInt(match[1].slice(offset, offset + 2), 16) / 255);
+	}
+	function initComicDitherShader() {
+		if (comicDitherShader || !document.querySelector(".background")) return;
+		const canvas = document.createElement("canvas");
+		canvas.className = "comic-dither-shader";
+		canvas.setAttribute("aria-hidden", "true");
+		canvas.style.imageRendering = "pixelated";
+		document.querySelector(".background").append(canvas);
+		const gl = canvas.getContext("webgl", { alpha: true, antialias: false, premultipliedAlpha: false });
+		if (!gl) { canvas.remove(); return; }
+		const vertexSource = "attribute vec2 p; void main(){gl_Position=vec4(p,0.0,1.0);}";
+		const fragmentSource = `precision mediump float; uniform vec2 uResolution; uniform float uTime; uniform vec3 uPaper; uniform vec3 uInkA; uniform vec3 uInkB;
+		float hash(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}
+		void main(){ vec2 cell=floor(gl_FragCoord.xy/3.0); float frame=floor(uTime*12.0)/12.0; float wave=sin((cell.x+cell.y)*0.075+frame*2.2)*0.5+0.5; float dots=step(0.52,hash(cell+floor(frame*12.0))); float ink=step(0.58,fract(wave+dots*0.31)); vec3 c=mix(uPaper,uInkA,ink); c=mix(c,uInkB,step(0.87,hash(cell*0.73+frame))); gl_FragColor=vec4(c,0.68); }`;
+		const compile=(type, source)=>{ const shader=gl.createShader(type); gl.shaderSource(shader, source); gl.compileShader(shader); return gl.getShaderParameter(shader, gl.COMPILE_STATUS) ? shader : null; };
+		const vs=compile(gl.VERTEX_SHADER, vertexSource), fs=compile(gl.FRAGMENT_SHADER, fragmentSource);
+		if (!vs || !fs) { canvas.remove(); return; }
+		const program=gl.createProgram(); gl.attachShader(program,vs); gl.attachShader(program,fs); gl.linkProgram(program);
+		if (!gl.getProgramParameter(program, gl.LINK_STATUS)) { canvas.remove(); return; }
+		const buffer=gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER,buffer); gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,1,-1,-1,1,-1,1,1,-1,1,1]),gl.STATIC_DRAW);
+		const position=gl.getAttribLocation(program,"p"), resolution=gl.getUniformLocation(program,"uResolution"), time=gl.getUniformLocation(program,"uTime"), paper=gl.getUniformLocation(program,"uPaper"), inkA=gl.getUniformLocation(program,"uInkA"), inkB=gl.getUniformLocation(program,"uInkB");
+		comicDitherShader={canvas,gl,program,buffer,position,resolution,time,paper,inkA,inkB,started:false,frame:0};
+		const resize=()=>{ const rect=canvas.getBoundingClientRect(); const dpr=Math.min(2,window.devicePixelRatio||1); canvas.width=Math.max(1,Math.floor(rect.width*dpr)); canvas.height=Math.max(1,Math.floor(rect.height*dpr)); gl.viewport(0,0,canvas.width,canvas.height); renderComicDither(); };
+		window.addEventListener("resize",resize,{passive:true}); resize();
+	}
+	function renderComicDither() {
+		const state=comicDitherShader; if (!state) return;
+		const styles=getComputedStyle(document.body); const colors=[shaderHex(styles.getPropertyValue("--color-bg"),[0.9,0.9,0.85]),shaderHex(styles.getPropertyValue("--color-primary"),[0.16,0.29,0.84]),shaderHex(styles.getPropertyValue("--color-accent"),[1,0.31,0.63])];
+		const {gl,program}=state; gl.useProgram(program); gl.bindBuffer(gl.ARRAY_BUFFER,state.buffer); gl.enableVertexAttribArray(state.position); gl.vertexAttribPointer(state.position,2,gl.FLOAT,false,0,0); gl.uniform2f(state.resolution,state.canvas.width,state.canvas.height); gl.uniform1f(state.time,state.frame); gl.uniform3fv(state.paper,colors[0]); gl.uniform3fv(state.inkA,colors[1]); gl.uniform3fv(state.inkB,colors[2]); gl.drawArrays(gl.TRIANGLES,0,6);
+	}
+	function syncComicDitherShader() {
+		if (!document.body.classList.contains("skin-comic-dither")) { if (comicDitherShader) comicDitherShader.canvas.hidden=true; return; }
+		initComicDitherShader(); if (!comicDitherShader) return;
+		comicDitherShader.canvas.hidden=false; renderComicDither();
+		const reduce=window.matchMedia?.("(prefers-reduced-motion: reduce)").matches; const enabled=!document.body.classList.contains("ug-background-motion-off") && !reduce;
+		if (enabled && !comicDitherShader.started) { comicDitherShader.started=true; const loop=(now)=>{ if (!comicDitherShader || !comicDitherShader.started) return; comicDitherShader.frame=now/1000; renderComicDither(); requestAnimationFrame(loop); }; requestAnimationFrame(loop); }
+		if (!enabled) comicDitherShader.started=false;
+	}
 	function applyThemeState(input, { persist = true } = {}) {
 		const state = normalizeTheme(input);
 		const skinClasses = [...document.body.classList].filter((name) => name.startsWith("skin-"));
@@ -1044,6 +1103,7 @@
 		applyPalette(state.skin, state.mode, state.palette);
 		applyCustomAccent();
 		if (persist) persistTheme(state);
+		syncComicDitherShader();
 		document.dispatchEvent(new CustomEvent("themechange", { detail: { ...state } }));
 		return state;
 	}

@@ -203,6 +203,9 @@
         <a href="#read-order">Recommended reading</a>
         <a href="#documents">Documents</a>
         <a href="#component-preferences">Component references</a>
+        <a href="#projectium-components">Projectium components</a>
+        <a href="#theme-skins">Theme skins</a>
+        <a href="#reference-inventory">Reference inventory</a>
         <a href="#relationships">Relationships</a>
         <a href="#invariants">Global invariants</a>
       </nav>
@@ -224,7 +227,8 @@
 ├── <a href="../universal-global.css">universal-global.css</a> / <a href="../universal-global.js">universal-global.js</a> # shared UI skeleton
 ├── <a href="./theme-pallete.md">theme-pallete.md</a>    # Theme state, tokens, skins, palettes
 ├── <a href="./qol-rules.md">qol-rules.md</a>            # Responsive, accessibility, QoL, component rules
-└── <a href="./external-libs.md">external-libs.md</a>    # Approved dependencies and loading policy</pre>
+├── <a href="./external-libs.md">external-libs.md</a>    # Approved dependencies and loading policy
+└── <a href="./theme-pallete.md">theme-pallete.md</a>          # Unified themes, skins, palettes, tokens, and effects</pre>
         <p>There are no subdirectories or bundled assets in the current skills directory. If references, scripts, templates, or schemas are added later, update this tree and the manifest below.</p>
       </section>
 
@@ -295,6 +299,37 @@
         <p>Read <a href="./qol-rules.md">QoL and Rules</a> for interaction contracts and <a href="./external-libs.md">External Libraries</a> for dependency guidance.</p>
       </section>
 
+
+      <section class="panel" id="projectium-components" data-section="projectium-components">
+        <h2>Projectium and new component skills</h2>
+        <p><a href="https://mrjuaumbr.github.io/Projectium">Projectium</a> is the ecosystem's local-first visual planning canvas. This catalog maps the new reusable UI patterns from the integration brief into implementation priorities.</p>
+        <div class="skill-grid">
+          <article class="skill-card" data-skill-id="core-ui-components"><h3>P0 · Core UI system</h3><p>Tokens, skeleton loading, data tables, toast stacks, command palettes, searchable dropdowns, semantic focus, keyboard support, and reduced motion.</p><a class="path" href="https://design.dev/templates/components/data-table/">design.dev component references</a></article>
+          <article class="skill-card" data-skill-id="rich-content"><h3>P1 · Rich content</h3><p>Accessible rich text, predictable HTML, sanitized paste, source mode, language labels, syntax highlighting, and copy controls for Python, HTML, CSS, JavaScript, Rust, C++, C, YAML, Markdown, JSON, and more.</p><a class="path" href="https://design.dev/templates/components/rich-text-editor/">rich-text-editor reference</a></article>
+          <article class="skill-card" data-skill-id="motion-studies"><h3>P1 · Motion studies</h3><p>Original, time-driven reconstructions of Paper Widgets, Buttons Five Ways, Glass Widgets, and Flow Tab Bar. Use CSS/SVG/Canvas where practical and always honor <code>prefers-reduced-motion</code>.</p><a class="path" href="https://uberdesigner.ai/t/flow-tab-bar">motion-study references</a></article>
+          <article class="skill-card" data-skill-id="experimental-skins"><h3>P2 · Experimental skins</h3><p>Dither/riso, Neo-Japan, holographic cards, integration beams, and GitHub star callouts are optional and must not displace a usable default UI.</p><a class="path" href="https://uiverse.io/solowzrd/wet-lionfish-63">skin reference inventory</a></article>
+        </div>
+      </section>
+
+      <section class="panel" id="reference-inventory" data-section="reference-inventory">
+        <h2>Reference inventory</h2>
+        <p>All supplied references are recorded here. UberDesigner entries are gated motion references represented through the derived briefs; do not scrape or claim exact parity.</p>
+        <table class="matrix"><thead><tr><th>Source</th><th>References</th><th>Use</th></tr></thead><tbody>
+          <tr><td>UberDesigner.ai</td><td><a href="https://uberdesigner.ai/t/paper-widgets">Paper Widgets</a> · <a href="https://uberdesigner.ai/t/buttons-five-ways">Buttons Five Ways</a> · <a href="https://uberdesigner.ai/t/glass-widgets">Glass Widgets</a> · <a href="https://uberdesigner.ai/t/flow-tab-bar">Flow Tab Bar</a></td><td>Original motion studies.</td></tr>
+          <tr><td>Design.dev</td><td><a href="https://design.dev/templates/components/dither-shader-background/">Dither</a> · <a href="https://design.dev/templates/components/skeleton-loading-screen/">Skeleton</a> · <a href="https://design.dev/templates/components/data-table/">Data table</a> · <a href="https://design.dev/templates/components/toast-notification-stack/">Toast</a> · <a href="https://design.dev/templates/components/command-palette/">Command palette</a> · <a href="https://design.dev/templates/components/searchable-dropdown/">Dropdown</a> · <a href="https://design.dev/templates/components/rich-text-editor/">Editor</a> · <a href="https://design.dev/templates/components/holographic-card/">Holographic</a> · <a href="https://design.dev/templates/components/integration-beams/">Beams</a></td><td>Reusable accessible component patterns.</td></tr>
+          <tr><td>Uiverse.io</td><td><a href="https://uiverse.io/solowzrd/wet-lionfish-63">Wet Lionfish</a> · <a href="https://uiverse.io/Yaya12085/ugly-mule-59">Ugly Mule</a> · <a href="https://uiverse.io/elijahgummer/bright-chicken-11">Bright Chicken</a></td><td>Neo-Japan, code blocks, optional GitHub star add-on.</td></tr>
+        </tbody></table>
+      </section>
+
+
+      <section class="panel" id="theme-skins" data-section="theme-skins">
+        <h2>Production skin skills</h2>
+        <p>The main portfolio now ships two additional production skins. Each skin has four stable palettes, dark/light mappings, semantic token rules, independent animatedBorder/backgroundMotion effects, and reduced-motion fallbacks.</p>
+        <div class="skill-grid">
+          <article class="skill-card" data-skill-id="theme-pallete-skins"><h3>Comic Dither + Neo-Japan / Neo-Tokyo</h3><p>Unified specification for both main-site skins, their dark/light token matrices, four palettes each, semantic component contract, independent effects, accessibility, and the original ornamental-pattern direction inspired by the supplied Uiverse reference.</p><a class="path" href="./theme-pallete.md">./theme-pallete.md</a><p class="path">Comic Dither: Ultramarine · Teal-Sunflower · Noir-Red · Moss-Lilac · Neo-Japan: Sakura Neon · Shrine Cyan · Torii Red · Gold Leaf</p></article>
+        </div>
+      </section>
+
       <section class="panel" id="relationships" data-section="relationships">
         <h2>Document relationships</h2>
         <table class="matrix">
@@ -338,7 +373,11 @@
   "directory": "skills/",
   "canonical_index": "skills.md",
   "html_map": "skills.html",
-  "reading_order": ["style-policy.md", "theme-pallete.md", "qol-rules.md", "external-libs.md"],
+  "reading_order": ["style-policy.md", "theme-pallete.md", "qol-rules.md", "external-libs.md", "skills.md"],
+  "projectium": {"website":"https://mrjuaumbr.github.io/Projectium/","repository":"https://github.com/MrJuaumBR/Projectium","architecture":"static HTML/CSS/vanilla JavaScript ES modules","storage":"local-first browser or optional linked files"},
+  "main_site_skins": {"comic-dither":{"document":"theme-pallete.md","palettes":["ultramarine","teal-sunflower","noir-red","moss-lilac"]},"neo-japan":{"document":"theme-pallete.md","palettes":["sakura-neon","shrine-cyan","torii-red","gold-leaf"]}},
+  "component_priorities": {"P0":["design tokens","skeleton loading","data table","toast stack","command palette","searchable dropdown"],"P1":["rich text editor","code blocks","Paper Widgets","Buttons Five Ways","Glass Widgets","Flow Tab Bar"],"P2":["dither shader background","Neo-Japan skin","holographic card","integration beams","GitHub star add-on"]},
+  "reference_urls": ["https://uberdesigner.ai/t/paper-widgets","https://uberdesigner.ai/t/buttons-five-ways","https://uberdesigner.ai/t/glass-widgets","https://uberdesigner.ai/t/flow-tab-bar","https://design.dev/templates/components/dither-shader-background/","https://design.dev/templates/components/skeleton-loading-screen/","https://design.dev/templates/components/data-table/","https://design.dev/templates/components/toast-notification-stack/","https://design.dev/templates/components/command-palette/","https://design.dev/templates/components/searchable-dropdown/","https://design.dev/templates/components/rich-text-editor/","https://design.dev/templates/components/holographic-card/","https://design.dev/templates/components/integration-beams/","https://uiverse.io/solowzrd/wet-lionfish-63","https://uiverse.io/Yaya12085/ugly-mule-59","https://uiverse.io/elijahgummer/bright-chicken-11"],
   "documents": [
     {"path":"style-policy.md","role":"visual-policy","required_for":["new skins","palettes","components","general design"]},
     {"path":"theme-pallete.md","role":"theme-implementation","required_for":["CSS tokens","skin state","palette state","persistence","themed windows"]},
@@ -349,7 +388,7 @@
   "skin_effect_contract": {"piece-ocean":["gently animated layered ocean","slow passing clouds","flying birds","respect prefers-reduced-motion"],"kaiju-war":["palette-aware animated lightning and rays","electric-blue default palette A","respect prefers-reduced-motion"]},
   "main_site_modes": ["dark", "light"],
   "main_site_palette_slots": ["a", "b", "c", "d"],
-  "main_site_skins": ["default", "cyberpunk", "discord", "solo-leveling", "xbox-360", "windows-xp", "piece-ocean", "kaiju-war"],
+  "legacy_main_site_skins": ["default", "cyberpunk", "discord", "solo-leveling", "xbox-360", "windows-xp", "piece-ocean", "kaiju-war"],
   "other_site_skin_catalogs": "project-specific",
   "preferred_interaction_references": ["skeleton-loader-and-reveal", "tooltip-open-close", "magnetic-slider", "menu-dropdown", "page-side-by-side"],
   "react_bits_references": ["neon-logo", "gradient-ascii", "halftone-reveal", "branched-menu", "comet-dial", "glide-select", "spring-check", "shape-waves"],
