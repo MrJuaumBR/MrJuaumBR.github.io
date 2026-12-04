@@ -24,7 +24,7 @@ for i, file in enumerate(os.walk(str(DATABASE_DATA))):
     for ii, ff in enumerate(file[2]):
         print(f"\t - [{ii + 1}] Indexing: {ff}")
         index.append({
-            "path": str(Path(file[0]) / ff),
+            "path": str((Path(file[0]) / ff).relative_to(ROOT)),
             "name": ff,
             "size": os.path.getsize(str(Path(file[0]) / ff)),
             "modified": os.path.getmtime(str(Path(file[0]) / ff))
@@ -35,7 +35,7 @@ EXTRAS = [ROOT / 'universal-global.css', ROOT / 'universal-global.js', ROOT / 's
 print(f"\t [!] Including {len(EXTRAS)} extra files in the index.")
 for extra in EXTRAS:
     index.append({
-        "path": str(extra),
+        "path": str(extra.relative_to(ROOT)),
         "name": extra.name,
         "size": os.path.getsize(str(extra)),
         "modified": os.path.getmtime(str(extra))

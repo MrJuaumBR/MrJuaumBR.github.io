@@ -1,228 +1,228 @@
 [
     {
-        "path": "C:\\Users\\MrPot\\OneDrive\\Documentos\\Projects\\MrJuaumBR.github.io\\database\\data\\applications.json",
+        "path": "database\\data\\applications.json",
         "name": "applications.json",
         "size": 153,
         "modified": 1794243635.2958684
     },
     {
-        "path": "C:\\Users\\MrPot\\OneDrive\\Documentos\\Projects\\MrJuaumBR.github.io\\database\\data\\colors.json",
+        "path": "database\\data\\colors.json",
         "name": "colors.json",
         "size": 1244,
         "modified": 1794243635.3077345
     },
     {
-        "path": "C:\\Users\\MrPot\\OneDrive\\Documentos\\Projects\\MrJuaumBR.github.io\\database\\data\\debugPluginIcon.jpeg",
+        "path": "database\\data\\debugPluginIcon.jpeg",
         "name": "debugPluginIcon.jpeg",
         "size": 64926,
         "modified": 1794243635.3201618
     },
     {
-        "path": "C:\\Users\\MrPot\\OneDrive\\Documentos\\Projects\\MrJuaumBR.github.io\\database\\data\\ezCheat.js",
+        "path": "database\\data\\ezCheat.js",
         "name": "ezCheat.js",
         "size": 13220,
         "modified": 1794243635.3289397
     },
     {
-        "path": "C:\\Users\\MrPot\\OneDrive\\Documentos\\Projects\\MrJuaumBR.github.io\\database\\data\\memes-pt-br.json",
+        "path": "database\\data\\memes-pt-br.json",
         "name": "memes-pt-br.json",
         "size": 10400,
         "modified": 1794243635.3403935
     },
     {
-        "path": "C:\\Users\\MrPot\\OneDrive\\Documentos\\Projects\\MrJuaumBR.github.io\\database\\data\\news-abyssaleclipse.json",
+        "path": "database\\data\\news-abyssaleclipse.json",
         "name": "news-abyssaleclipse.json",
         "size": 1024,
         "modified": 1794243635.3518813
     },
     {
-        "path": "C:\\Users\\MrPot\\OneDrive\\Documentos\\Projects\\MrJuaumBR.github.io\\database\\data\\pyEncrypt.py",
+        "path": "database\\data\\pyEncrypt.py",
         "name": "pyEncrypt.py",
         "size": 5831,
         "modified": 1794243635.3663063
     },
     {
-        "path": "C:\\Users\\MrPot\\OneDrive\\Documentos\\Projects\\MrJuaumBR.github.io\\database\\data\\PyMaxEngine.py",
+        "path": "database\\data\\PyMaxEngine.py",
         "name": "PyMaxEngine.py",
         "size": 10914,
         "modified": 1794243635.3802445
     },
     {
-        "path": "C:\\Users\\MrPot\\OneDrive\\Documentos\\Projects\\MrJuaumBR.github.io\\database\\data\\QRCode.svg",
+        "path": "database\\data\\QRCode.svg",
         "name": "QRCode.svg",
         "size": 10989,
         "modified": 1794243635.391891
     },
     {
-        "path": "C:\\Users\\MrPot\\OneDrive\\Documentos\\Projects\\MrJuaumBR.github.io\\database\\data\\RGBSelector.py",
+        "path": "database\\data\\RGBSelector.py",
         "name": "RGBSelector.py",
         "size": 1470,
         "modified": 1794243635.4059758
     },
     {
-        "path": "C:\\Users\\MrPot\\OneDrive\\Documentos\\Projects\\MrJuaumBR.github.io\\database\\data\\script.js",
+        "path": "database\\data\\script.js",
         "name": "script.js",
         "size": 1794,
         "modified": 1794243635.414819
     },
     {
-        "path": "C:\\Users\\MrPot\\OneDrive\\Documentos\\Projects\\MrJuaumBR.github.io\\database\\data\\scripts.js",
+        "path": "database\\data\\scripts.js",
         "name": "scripts.js",
         "size": 238,
         "modified": 1794243635.4232502
     },
     {
-        "path": "C:\\Users\\MrPot\\OneDrive\\Documentos\\Projects\\MrJuaumBR.github.io\\database\\data\\style.css",
+        "path": "database\\data\\style.css",
         "name": "style.css",
         "size": 1358,
         "modified": 1794243635.4333882
     },
     {
-        "path": "C:\\Users\\MrPot\\OneDrive\\Documentos\\Projects\\MrJuaumBR.github.io\\database\\data\\styling.css",
+        "path": "database\\data\\styling.css",
         "name": "styling.css",
         "size": 8052,
         "modified": 1794243635.4427817
     },
     {
-        "path": "C:\\Users\\MrPot\\OneDrive\\Documentos\\Projects\\MrJuaumBR.github.io\\database\\data\\icons\\DevIcon.png",
+        "path": "database\\data\\icons\\DevIcon.png",
         "name": "DevIcon.png",
         "size": 2325,
         "modified": 1794243635.455456
     },
     {
-        "path": "C:\\Users\\MrPot\\OneDrive\\Documentos\\Projects\\MrJuaumBR.github.io\\database\\data\\icons\\KingIcon.png",
+        "path": "database\\data\\icons\\KingIcon.png",
         "name": "KingIcon.png",
         "size": 2855,
         "modified": 1794243635.4655192
     },
     {
-        "path": "C:\\Users\\MrPot\\OneDrive\\Documentos\\Projects\\MrJuaumBR.github.io\\database\\data\\icons\\VipIcon.png",
+        "path": "database\\data\\icons\\VipIcon.png",
         "name": "VipIcon.png",
         "size": 3555,
         "modified": 1794243635.4767454
     },
     {
-        "path": "C:\\Users\\MrPot\\OneDrive\\Documentos\\Projects\\MrJuaumBR.github.io\\database\\data\\images\\a6296801-dcd1-4210-a237-610d5df1ca63.webp",
+        "path": "database\\data\\images\\a6296801-dcd1-4210-a237-610d5df1ca63.webp",
         "name": "a6296801-dcd1-4210-a237-610d5df1ca63.webp",
         "size": 433294,
         "modified": 1794243635.4918342
     },
     {
-        "path": "C:\\Users\\MrPot\\OneDrive\\Documentos\\Projects\\MrJuaumBR.github.io\\database\\data\\images\\anime1_background.png",
+        "path": "database\\data\\images\\anime1_background.png",
         "name": "anime1_background.png",
         "size": 157907,
         "modified": 1794243635.5033953
     },
     {
-        "path": "C:\\Users\\MrPot\\OneDrive\\Documentos\\Projects\\MrJuaumBR.github.io\\database\\data\\images\\BaseBG.png",
+        "path": "database\\data\\images\\BaseBG.png",
         "name": "BaseBG.png",
         "size": 37073,
         "modified": 1794243635.514152
     },
     {
-        "path": "C:\\Users\\MrPot\\OneDrive\\Documentos\\Projects\\MrJuaumBR.github.io\\database\\data\\images\\BrainBG.png",
+        "path": "database\\data\\images\\BrainBG.png",
         "name": "BrainBG.png",
         "size": 212466,
         "modified": 1794243635.5288844
     },
     {
-        "path": "C:\\Users\\MrPot\\OneDrive\\Documentos\\Projects\\MrJuaumBR.github.io\\database\\data\\images\\gaming1_background.png",
+        "path": "database\\data\\images\\gaming1_background.png",
         "name": "gaming1_background.png",
         "size": 447012,
         "modified": 1794243635.5452962
     },
     {
-        "path": "C:\\Users\\MrPot\\OneDrive\\Documentos\\Projects\\MrJuaumBR.github.io\\database\\data\\images\\GamingBG.png",
+        "path": "database\\data\\images\\GamingBG.png",
         "name": "GamingBG.png",
         "size": 174841,
         "modified": 1794243635.557407
     },
     {
-        "path": "C:\\Users\\MrPot\\OneDrive\\Documentos\\Projects\\MrJuaumBR.github.io\\database\\data\\images\\rxy.jpeg",
+        "path": "database\\data\\images\\rxy.jpeg",
         "name": "rxy.jpeg",
         "size": 203614,
         "modified": 1794243635.569763
     },
     {
-        "path": "C:\\Users\\MrPot\\OneDrive\\Documentos\\Projects\\MrJuaumBR.github.io\\database\\data\\images\\SamuraiBG.png",
+        "path": "database\\data\\images\\SamuraiBG.png",
         "name": "SamuraiBG.png",
         "size": 277222,
         "modified": 1794243635.5834594
     },
     {
-        "path": "C:\\Users\\MrPot\\OneDrive\\Documentos\\Projects\\MrJuaumBR.github.io\\database\\data\\images\\SHOP.png",
+        "path": "database\\data\\images\\SHOP.png",
         "name": "SHOP.png",
         "size": 129215,
         "modified": 1794243635.596314
     },
     {
-        "path": "C:\\Users\\MrPot\\OneDrive\\Documentos\\Projects\\MrJuaumBR.github.io\\database\\data\\images\\TBJDM.png",
+        "path": "database\\data\\images\\TBJDM.png",
         "name": "TBJDM.png",
         "size": 432046,
         "modified": 1794243635.6129193
     },
     {
-        "path": "C:\\Users\\MrPot\\OneDrive\\Documentos\\Projects\\MrJuaumBR.github.io\\database\\data\\images\\TBJDM2.png",
+        "path": "database\\data\\images\\TBJDM2.png",
         "name": "TBJDM2.png",
         "size": 297370,
         "modified": 1794243635.6268196
     },
     {
-        "path": "C:\\Users\\MrPot\\OneDrive\\Documentos\\Projects\\MrJuaumBR.github.io\\database\\data\\images\\TokyoBG.png",
+        "path": "database\\data\\images\\TokyoBG.png",
         "name": "TokyoBG.png",
         "size": 346429,
         "modified": 1794243635.6415372
     },
     {
-        "path": "C:\\Users\\MrPot\\OneDrive\\Documentos\\Projects\\MrJuaumBR.github.io\\database\\data\\Tests\\HTML\\OverlayDiv\\main.html",
+        "path": "database\\data\\Tests\\HTML\\OverlayDiv\\main.html",
         "name": "main.html",
         "size": 526,
         "modified": 1794243635.6530433
     },
     {
-        "path": "C:\\Users\\MrPot\\OneDrive\\Documentos\\Projects\\MrJuaumBR.github.io\\database\\data\\Tests\\HTML\\OverlayDiv\\script.js",
+        "path": "database\\data\\Tests\\HTML\\OverlayDiv\\script.js",
         "name": "script.js",
         "size": 302,
         "modified": 1794243635.662863
     },
     {
-        "path": "C:\\Users\\MrPot\\OneDrive\\Documentos\\Projects\\MrJuaumBR.github.io\\database\\data\\Tests\\HTML\\OverlayDiv\\style.css",
+        "path": "database\\data\\Tests\\HTML\\OverlayDiv\\style.css",
         "name": "style.css",
         "size": 599,
         "modified": 1794243635.674024
     },
     {
-        "path": "C:\\Users\\MrPot\\OneDrive\\Documentos\\Projects\\MrJuaumBR.github.io\\database\\data\\Tests\\HTML\\pagination\\main.html",
+        "path": "database\\data\\Tests\\HTML\\pagination\\main.html",
         "name": "main.html",
         "size": 1045,
         "modified": 1794243635.6856444
     },
     {
-        "path": "C:\\Users\\MrPot\\OneDrive\\Documentos\\Projects\\MrJuaumBR.github.io\\database\\data\\Tests\\HTML\\pagination\\script.js",
+        "path": "database\\data\\Tests\\HTML\\pagination\\script.js",
         "name": "script.js",
         "size": 951,
         "modified": 1794243635.6954017
     },
     {
-        "path": "C:\\Users\\MrPot\\OneDrive\\Documentos\\Projects\\MrJuaumBR.github.io\\database\\data\\Tests\\HTML\\pagination\\style.css",
+        "path": "database\\data\\Tests\\HTML\\pagination\\style.css",
         "name": "style.css",
         "size": 1750,
         "modified": 1794243635.707995
     },
     {
-        "path": "C:\\Users\\MrPot\\OneDrive\\Documentos\\Projects\\MrJuaumBR.github.io\\universal-global.css",
+        "path": "universal-global.css",
         "name": "universal-global.css",
         "size": 47080,
         "modified": 1795809498.0
     },
     {
-        "path": "C:\\Users\\MrPot\\OneDrive\\Documentos\\Projects\\MrJuaumBR.github.io\\universal-global.js",
+        "path": "universal-global.js",
         "name": "universal-global.js",
         "size": 78065,
         "modified": 1796357660.0
     },
     {
-        "path": "C:\\Users\\MrPot\\OneDrive\\Documentos\\Projects\\MrJuaumBR.github.io\\skills\\skills.md",
+        "path": "skills\\skills.md",
         "name": "skills.md",
         "size": 5872,
         "modified": 1796358212.0
